@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>براعم التعلّم | الأول ابتدائي</title>
+<meta name="theme-color" content="#005cc8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="براعم التعلّم">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff8e8;color:#232d46;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#2f9be8,#005cc8);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;border-radius:50%;border:3px solid #fff}
+.brand h1{font-size:25px;margin:0}.brand p{margin:2px 0 0;opacity:.92}
+.gear{background:rgba(255,255,255,.2);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px}
+.search{margin-top:16px;background:#fff;border-radius:16px;display:flex;align-items:center;padding:0 14px}
+.search input{flex:1;border:0;outline:0;font-size:17px;padding:15px 8px;background:transparent}
+main{padding:18px;max-width:640px;margin:auto}
+h2{font-size:21px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:22px;padding:18px;box-shadow:0 3px 12px rgba(90,70,20,.06)}
+.subject{cursor:pointer}.subject .ico{font-size:42px}.subject h3{margin:8px 0 4px;font-size:21px}
+.muted{color:#778198}.bar{height:9px;background:#eee4cf;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#18a957;border-radius:99px}
+.lesson{display:flex;gap:14px;align-items:center;cursor:pointer;margin-bottom:12px}
+.lesson img{width:76px;height:96px;object-fit:cover;border-radius:14px}
+.lesson h3{margin:0 0 6px;font-size:18px;line-height:1.45}
+.badge{display:inline-block;background:#e8f3ff;color:#005cc8;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.badge.soon{background:#fff1d6;color:#9a6200}.badge.done{background:#e4f6ec;color:#0d7a43}
+button.act{background:#005cc8;color:#fff;border:0;border-radius:16px;padding:15px 20px;font-size:17px;font-weight:700;width:100%}
+button.soft{background:#eef2f8;color:#232d46}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.player{aspect-ratio:9/16;max-height:68vh;width:100%;border:0;border-radius:22px;background:#000}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.choice{font-size:30px;padding:16px;border-radius:18px;border:2px solid #d9e4f2;background:#fff}
+.choice.ok{background:#e4f6ec;border-color:#18a957}.choice.no{background:#ffe9e9;border-color:#d94b4b}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eadfc8;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:none;border:0;font-size:14px;color:#778198;padding:6px}nav button b{display:block;font-size:23px}
+nav button.on{color:#005cc8;font-weight:800}
+.notice{position:fixed;left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));background:#fff;border:1px solid #eadfc8;border-radius:22px;padding:18px;box-shadow:0 10px 35px rgba(0,0,0,.18);z-index:30}
+.switch{position:relative;width:62px;height:36px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2}
+.switch i{position:absolute;inset:0;background:#cfd6e2;border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;top:4px;right:4px;width:28px;height:28px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+i{background:#18a957}.switch input:checked+i:after{transform:translateX(-26px)}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#232d46;color:#fff;padding:12px 20px;border-radius:99px;z-index:40;display:none;white-space:nowrap}
+.back{background:none;border:0;color:#005cc8;font-size:17px;font-weight:700;padding:0 0 12px}
+.empty{text-align:center;padding:36px 18px;font-size:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><img src="icon-192.png" alt=""><div><h1>براعم التعلّم</h1><p>الأول ابتدائي • نتعلّم خطوة بخطوة</p></div></div>
+    <button class="gear" onclick="go('settings')" aria-label="الإعدادات">⚙</button>
+  </div>
+  <div class="search"><span>🔎</span><input id="q" placeholder="ابحث عن درس…" oninput="search(this.value)"></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<div id="notice"></div>
+<nav id="nav"></nav>
+<script>
+const STATS_URL="https://baraem-stats.ahmedtifou.workers.dev/events";
+const SUBJECTS=[
+ {id:"arabic",name:"العربية",ico:"📖",sections:[["letters","الحروف"],["stories","الحكايات"],["calm","أتعلم بهدوء"]]},
+ {id:"french",name:"الفرنسية",ico:"🇫🇷",sections:[["letters","الحروف"],["words","الكلمات"],["speaking","التحدث"],["review","المراجعة"]]},
+ {id:"math",name:"الرياضيات",ico:"🔢",sections:[["unit-1","الوحدة الأولى"],["unit-2","الوحدة الثانية"],["unit-3","الوحدة الثالثة"],["unit-4","الوحدة الرابعة"],["unit-5","الوحدة الخامسة"]]}
+];
+const LESSONS=[
+ {id:"arabic-sheen",subject:"arabic",section:"letters",title:"حرف الشين بالحركات والمدود والتنوين",yt:"QW7Se89DLK0",thumb:"thumb-sheen.jpg",dur:"3:05",keys:"شين حركات مدود تنوين قراءة",quiz:{q:"ما صوت حرف الشين مع الفتحة؟",choices:["شَ","شُ","شِ"],answer:"شَ"}},
+ {id:"french-week-3",subject:"french",section:"words",title:"مفردات الفرنسية للأطفال - الأسبوع 3",yt:"HJo-JvcDgic",thumb:"thumb-french3.jpg",dur:"",keys:"فرنسية مفردات كلمات أسبوع",quiz:null},
+ {id:"math-decompose-9",subject:"math",section:"unit-1",title:"تفكيك العدد 9 بطريقة سهلة",yt:"T2ilISpWP2E",thumb:"thumb-math9.jpg",dur:"",keys:"تفكيك عدد تسعة رياضيات جمع",quiz:{q:"ما العدد الذي يكمل 4 ليصبح المجموع 9؟",choices:["4","5","6"],answer:"5"}}
+];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("baraem-"+k));return v===null||v===undefined?d:v}catch(e){return d}},set(k,v){localStorage.setItem("baraem-"+k,JSON.stringify(v))}};
+let done=store.get("done",[]),favs=store.get("favs",[]),stars=store.get("stars",[]),last=store.get("last",null);
+let statsOn=store.get("stats",true),queue=store.get("queue",[]);
+function track(event,l){if(!statsOn)return;queue.push({event:event,subject:(l&&l.subject)||"",section:(l&&l.section)||"",lesson_id:(l&&l.id)||""});store.set("queue",queue);flush()}
+function flush(){if(!statsOn||!queue.length||typeof fetch==="undefined")return;const events=queue.splice(0,50);store.set("queue",queue);
+ fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({events:events}),keepalive:true}).catch(function(){queue=events.concat(queue);store.set("queue",queue)})}
+const app=document.getElementById("app");
+function subj(id){return SUBJECTS.find(function(s){return s.id===id})}
+function secName(s,id){return subj(s).sections.find(function(x){return x[0]===id})[1]}
+function lessonsOf(s,sec){return LESSONS.filter(function(l){return l.subject===s&&(!sec||l.section===sec)})}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(function(){el.style.display="none"},2600)}
+function nav(on){document.getElementById("nav").innerHTML=[["home","🏠","الرئيسية"],["lessons","📚","الدروس"],["favs","⭐","المفضلة"],["progress","🌱","تقدّمي"]]
+ .map(function(x){return '<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><b>'+x[1]+"</b>"+x[2]+"</button>"}).join("")}
+function lessonCard(l){return '<div class="card lesson" onclick="openLesson(\''+l.id+'\')"><img src="'+l.thumb+'" alt="">'
+ +'<div><h3>'+l.title+'</h3><span class="badge">'+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</span> "
+ +(done.includes(l.id)?'<span class="badge done">أُكمل ✓</span>':"")+" "+(favs.includes(l.id)?"⭐":"")
+ +(l.dur?'<div class="muted">⏱ '+l.dur+"</div>":"")+"</div></div>"}
+function go(view,arg){window.scrollTo(0,0);nav(["subject","section","lesson"].includes(view)?"lessons":view);
+ if(view==="home")home();else if(view==="lessons")allLessons();else if(view==="favs")favView();
+ else if(view==="progress")progress();else if(view==="settings")settings();
+ else if(view==="subject")subjectView(arg);else if(view==="section")sectionView(arg[0],arg[1]);else if(view==="lesson")lessonView(arg)}
+function home(){const lastL=LESSONS.find(function(l){return l.id===last});
+ app.innerHTML=(lastL?"<h2>أكمل من حيث توقفت</h2>"+lessonCard(lastL):"")
+ +"<h2>اختر المادة</h2><div class='grid'>"+SUBJECTS.map(function(s){const ls=lessonsOf(s.id),d=ls.filter(function(l){return done.includes(l.id)}).length;
+ return "<div class='card subject' onclick=\"go('subject','"+s.id+"')\"><div class='ico'>"+s.ico+"</div><h3>"+s.name+"</h3>"
+ +"<div class='muted'>"+ls.length+" درس</div><div class='bar'><i style='width:"+(ls.length?d/ls.length*100:0)+"%'></i></div></div>"}).join("")+"</div>"
+ +"<h2>دروس جديدة</h2>"+LESSONS.map(lessonCard).join("")}
+function allLessons(){app.innerHTML="<h2>كل الدروس</h2>"+LESSONS.map(lessonCard).join("")}
+function subjectView(id){const s=subj(id);
+ app.innerHTML="<button class='back' onclick=\"go('home')\">‹ رجوع</button><h2>"+s.ico+" "+s.name+"</h2><div class='grid'>"
+ +s.sections.map(function(pair){const sid=pair[0],name=pair[1],ls=lessonsOf(id,sid),d=ls.filter(function(l){return done.includes(l.id)}).length;
+ return "<div class='card subject' onclick=\"openSection('"+id+"','"+sid+"')\"><h3>"+name+"</h3>"
+ +(ls.length?"<div class='muted'>"+ls.length+" درس</div><div class='bar'><i style='width:"+(d/ls.length*100)+"%'></i></div>"
+ :"<span class='badge soon'>قريباً</span>")+"</div>"}).join("")+"</div>"}
+function openSection(s,sec){const ls=lessonsOf(s,sec);
+ if(!ls.length){track("coming_soon_tap",{subject:s,section:sec,id:""});toast("هذا القسم قيد التحضير، ترقبوا دروسه قريباً 🌱");return}
+ go("section",[s,sec])}
+function sectionView(s,sec){app.innerHTML="<button class='back' onclick=\"go('subject','"+s+"')\">‹ "+subj(s).name+"</button>"
+ +"<h2>"+secName(s,sec)+"</h2>"+lessonsOf(s,sec).map(lessonCard).join("")}
+function openLesson(id){const l=LESSONS.find(function(x){return x.id===id});last=id;store.set("last",id);track("lesson_open",l);go("lesson",id)}
+function lessonView(id){const l=LESSONS.find(function(x){return x.id===id}),isFav=favs.includes(id),isDone=done.includes(id);
+ app.innerHTML="<button class='back' onclick=\"go('section',['"+l.subject+"','"+l.section+"'])\">‹ "+secName(l.subject,l.section)+"</button>"
+ +"<iframe class='player' src='https://www.youtube-nocookie.com/embed/"+l.yt+"?rel=0&playsinline=1' title='"+l.title+"'"
+ +" allow='accelerometer;autoplay;encrypted-media;picture-in-picture' allowfullscreen referrerpolicy='strict-origin-when-cross-origin'></iframe>"
+ +"<h2>"+l.title+"</h2><p class='muted'>"+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</p>"
+ +"<div class='row'><button class='act' onclick=\"completeLesson('"+id+"')\">"+(isDone?"أُكمل الدرس ✓":"أكملت الدرس ✓")+"</button>"
+ +"<button class='act soft' onclick=\"toggleFav('"+id+"')\">"+(isFav?"⭐ في المفضلة":"☆ أضف للمفضلة")+"</button></div>"
+ +(l.quiz?"<div class='card' style='margin-top:18px'><h3>سؤال سريع 🌟</h3><p>"+l.quiz.q+"</p>"
+ +"<div class='choices'>"+l.quiz.choices.map(function(c){return "<button class='choice' onclick=\"answer(this,'"+id+"','"+c+"')\">"+c+"</button>"}).join("")+"</div>"
+ +"<p id='qmsg'></p></div>"
+ :"<div class='card' style='margin-top:18px'><h3>ردّد مع الفيديو 🗣</h3><p>استمع إلى الكلمات وردّدها بصوت عالٍ، ثم أعد المشاهدة مرة أخرى.</p></div>")}
+function completeLesson(id){const l=LESSONS.find(function(x){return x.id===id});
+ if(!done.includes(id)){done.push(id);store.set("done",done);track("lesson_complete",l)}toast("أحسنت! أكملت الدرس 🎉");lessonView(id)}
+function toggleFav(id){const l=LESSONS.find(function(x){return x.id===id});
+ if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}else{favs.push(id);track("favorite_add",l)}
+ store.set("favs",favs);lessonView(id)}
+function answer(btn,id,c){const l=LESSONS.find(function(x){return x.id===id}),ok=c===l.quiz.answer;
+ btn.className="choice "+(ok?"ok":"no");track(ok?"quiz_correct":"quiz_wrong",l);
+ if(ok&&!stars.includes(id)){stars.push(id);store.set("stars",stars)}
+ document.getElementById("qmsg").textContent=ok?"إجابة صحيحة! ربحت نجمة ⭐":"حاول مرة أخرى، أنت قريب 💪"}
+function favView(){const ls=LESSONS.filter(function(l){return favs.includes(l.id)});
+ app.innerHTML="<h2>⭐ المفضلة</h2>"+(ls.length?ls.map(lessonCard).join(""):"<div class='card empty'>لا دروس محفوظة بعد.<br>اضغط ☆ داخل أي درس لحفظه هنا.</div>")}
+function progress(){app.innerHTML="<h2>🌱 تقدّمي</h2>"
+ +"<div class='card'><h3>⭐ "+stars.length+" نجمة</h3><p class='muted'>أكملت "+done.length+" من "+LESSONS.length+" دروس</p>"
+ +"<div class='bar'><i style='width:"+(LESSONS.length?done.length/LESSONS.length*100:0)+"%'></i></div></div>"
+ +SUBJECTS.map(function(s){const ls=lessonsOf(s.id),d=ls.filter(function(l){return done.includes(l.id)}).length;
+ return "<div class='card' style='margin-top:12px'><h3>"+s.ico+" "+s.name+"</h3><p class='muted'>"+d+" من "+ls.length+" دروس مكتملة</p>"
+ +"<div class='bar'><i style='width:"+(ls.length?d/ls.length*100:0)+"%'></i></div></div>"}).join("")}
+function settings(){app.innerHTML="<button class='back' onclick=\"go('home')\">‹ رجوع</button><h2>⚙ الإعدادات والخصوصية</h2>"
+ +"<div class='card'><div style='display:flex;justify-content:space-between;align-items:center;gap:14px'>"
+ +"<div><h3 style='margin:0 0 6px'>المساهمة في تحسين التطبيق</h3>"
+ +"<div class='muted'>إحصائيات عامة عن استعمال الدروس فقط.</div></div>"
+ +"<label class='switch'><input type='checkbox' "+(statsOn?"checked":"")+" onchange='setStats(this.checked)'><i></i></label></div>"
+ +"<p>نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
+ +"<p class='muted'>لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. "
+ +"إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>"
+ +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون</p></div>"}
+function setStats(on){statsOn=on;store.set("stats",on);if(!on){queue=[];store.set("queue",[])}else flush();
+ toast(on?"تم تفعيل المساهمة في تحسين التطبيق":"تم إيقاف الإحصائيات")}
+function search(q){q=q.trim();if(!q){go("home");return}
+ const ls=LESSONS.filter(function(l){return (l.title+" "+l.keys+" "+subj(l.subject).name).includes(q)});
+ nav("lessons");app.innerHTML="<h2>نتائج البحث</h2>"+(ls.length?ls.map(lessonCard).join(""):"<div class='card empty'>لا دروس مطابقة بعد 🌱</div>");
+ if(!ls.length)track("search_no_result",null)}
+function firstNotice(){if(store.get("notice",false))return;
+ document.getElementById("notice").innerHTML="<div class='notice'><p style='font-size:17px;margin-top:0'>"
+ +"نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
+ +"<div class='row'><button class='act' onclick='closeNotice(true)'>حسناً</button>"
+ +"<button class='act soft' onclick='closeNotice(false)'>إيقاف الإحصائيات</button></div></div>"}
+function closeNotice(on){store.set("notice",true);document.getElementById("notice").innerHTML="";setStats(on)}
+go("home");firstNotice();track("app_open",null);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
