@@ -70,7 +70,7 @@ const SUBJECTS=[
  {id:"french",name:"الفرنسية",ico:"🇫🇷",sections:[["letters","الحروف"],["words","الكلمات"],["speaking","التحدث"],["review","المراجعة"]]},
  {id:"math",name:"الرياضيات",ico:"🔢",sections:[["unit-1","الوحدة الأولى"],["unit-2","الوحدة الثانية"],["unit-3","الوحدة الثالثة"],["unit-4","الوحدة الرابعة"],["unit-5","الوحدة الخامسة"]]}
 ];
-const LESSONS=[
+let LESSONS=[
  {id:"arabic-sheen",subject:"arabic",section:"letters",title:"حرف الشين بالحركات والمدود والتنوين",yt:"QW7Se89DLK0",thumb:"thumb-sheen.jpg",dur:"3:05",keys:"شين حركات مدود تنوين قراءة",quiz:{q:"ما صوت حرف الشين مع الفتحة؟",choices:["شَ","شُ","شِ"],answer:"شَ"}},
  {id:"french-week-3",subject:"french",section:"words",title:"مفردات الفرنسية للأطفال - الأسبوع 3",yt:"HJo-JvcDgic",thumb:"thumb-french3.jpg",dur:"",keys:"فرنسية مفردات كلمات أسبوع",quiz:null},
  {id:"math-decompose-9",subject:"math",section:"unit-1",title:"تفكيك العدد 9 بطريقة سهلة",yt:"T2ilISpWP2E",thumb:"thumb-math9.jpg",dur:"",keys:"تفكيك عدد تسعة رياضيات جمع",quiz:{q:"ما العدد الذي يكمل 4 ليصبح المجموع 9؟",choices:["4","5","6"],answer:"5"}}
@@ -160,7 +160,7 @@ function settings(){app.innerHTML="<button class='back' onclick=\"go('home')\">�
  +"<p>نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
  +"<p class='muted'>لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. "
  +"إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>"
- +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون • الإصدار 2</p></div>"}
+ +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون • الإصدار 3</p></div>"}
 function setStats(on){statsOn=on;store.set("stats",on);if(!on){queue=[];store.set("queue",[])}else flush();
  toast(on?"تم تفعيل المساهمة في تحسين التطبيق":"تم إيقاف الإحصائيات")}
 function search(q){q=q.trim();if(!q){go("home");return}
@@ -179,6 +179,9 @@ function setupPlayer(id){currentLesson=id;clearInterval(ytTimer);
   window.onYouTubeIframeAPIReady=make;document.head.appendChild(tag)}}
 const _lessonView=lessonView;lessonView=function(id){_lessonView(id);setupPlayer(id)};
 go("home");track("app_open",null);
+// فهرس الدروس الخارجي: إضافة درس جديد تتم بتحديث lessons.json فقط، دون تحديث التطبيق
+fetch("lessons.json?v="+Date.now()).then(function(r){return r.json()}).then(function(j){
+ if(j&&Array.isArray(j.lessons)&&j.lessons.length){LESSONS=j.lessons;go("home")}}).catch(function(){});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>

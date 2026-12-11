@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "id": "arabic-sheen",
+   "subject": "arabic",
+   "section": "letters",
+   "title": "حرف الشين بالحركات والمدود والتنوين",
+   "yt": "QW7Se89DLK0",
+   "thumb": "thumb-sheen.jpg",
+   "dur": "3:05",
+   "keys": "شين حركات مدود تنوين قراءة",
+   "quiz": {
+    "q": "ما صوت حرف الشين مع الفتحة؟",
+    "choices": [
+     "شَ",
+     "شُ",
+     "شِ"
+    ],
+    "answer": "شَ"
+   }
+  },
+  {
+   "id": "french-week-3",
+   "subject": "french",
+   "section": "words",
+   "title": "مفردات الفرنسية للأطفال - الأسبوع 3",
+   "yt": "HJo-JvcDgic",
+   "thumb": "thumb-french3.jpg",
+   "dur": "",
+   "keys": "فرنسية مفردات كلمات أسبوع",
+   "quiz": null
+  },
+  {
+   "id": "math-decompose-9",
+   "subject": "math",
+   "section": "unit-1",
+   "title": "تفكيك العدد 9 بطريقة سهلة",
+   "yt": "T2ilISpWP2E",
+   "thumb": "thumb-math9.jpg",
+   "dur": "",
+   "keys": "تفكيك عدد تسعة رياضيات جمع",
+   "quiz": {
+    "q": "ما العدد الذي يكمل 4 ليصبح المجموع 9؟",
+    "choices": [
+     "4",
+     "5",
+     "6"
+    ],
+    "answer": "5"
+   }
+  }
+ ]
+}
