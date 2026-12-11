@@ -62,7 +62,6 @@ nav button.on{color:#005cc8;font-weight:800}
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
-<div id="notice"></div>
 <nav id="nav"></nav>
 <script>
 const STATS_URL="https://baraem-stats.ahmedtifou.workers.dev/events";
@@ -78,7 +77,7 @@ const LESSONS=[
 ];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("baraem-"+k));return v===null||v===undefined?d:v}catch(e){return d}},set(k,v){localStorage.setItem("baraem-"+k,JSON.stringify(v))}};
 let done=store.get("done",[]),favs=store.get("favs",[]),stars=store.get("stars",[]),last=store.get("last",null);
-let statsOn=store.get("stats",true),queue=store.get("queue",[]);
+let statsOn=store.get("stats",false),queue=store.get("queue",[]);
 function track(event,l){if(!statsOn)return;queue.push({event:event,subject:(l&&l.subject)||"",section:(l&&l.section)||"",lesson_id:(l&&l.id)||""});store.set("queue",queue);flush()}
 function flush(){if(!statsOn||!queue.length||typeof fetch==="undefined")return;const events=queue.splice(0,50);store.set("queue",queue);
  fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({events:events}),keepalive:true}).catch(function(){queue=events.concat(queue);store.set("queue",queue)})}
@@ -92,7 +91,7 @@ function nav(on){document.getElementById("nav").innerHTML=[["home","🏠","ال�
 function lessonCard(l){return '<div class="card lesson" onclick="openLesson(\''+l.id+'\')"><img src="'+l.thumb+'" alt="">'
  +'<div><h3>'+l.title+'</h3><span class="badge">'+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</span> "
  +(done.includes(l.id)?'<span class="badge done">أُكمل ✓</span>':"")+" "+(favs.includes(l.id)?"⭐":"")
- +(l.dur?'<div class="muted">⏱ '+l.dur+"</div>":"")+"</div></div>"}
+ +(l.dur?'<div class="muted">⏱ '+l.dur+"</div>":"")+'</div><button aria-label="المفضلة" style="margin-inline-start:auto;background:#fff7e0;border:0;width:52px;height:52px;border-radius:50%;font-size:26px;flex:none" onclick="event.stopPropagation();toggleFavCard(\''+l.id+'\',this)">'+(favs.includes(l.id)?"⭐":"☆")+"</button></div>"}
 function go(view,arg){window.scrollTo(0,0);nav(["subject","section","lesson"].includes(view)?"lessons":view);
  if(view==="home")home();else if(view==="lessons")allLessons();else if(view==="favs")favView();
  else if(view==="progress")progress();else if(view==="settings")settings();
@@ -118,20 +117,29 @@ function sectionView(s,sec){app.innerHTML="<button class='back' onclick=\"go('su
 function openLesson(id){const l=LESSONS.find(function(x){return x.id===id});last=id;store.set("last",id);track("lesson_open",l);go("lesson",id)}
 function lessonView(id){const l=LESSONS.find(function(x){return x.id===id}),isFav=favs.includes(id),isDone=done.includes(id);
  app.innerHTML="<button class='back' onclick=\"go('section',['"+l.subject+"','"+l.section+"'])\">‹ "+secName(l.subject,l.section)+"</button>"
- +"<iframe class='player' src='https://www.youtube-nocookie.com/embed/"+l.yt+"?rel=0&playsinline=1' title='"+l.title+"'"
+ +"<div class='row' style='margin-bottom:14px'><button class='act' id='doneBtn' onclick=\"completeLesson('"+id+"')\">"+(isDone?"أُكمل الدرس ✓":"أكملت الدرس ✓")+"</button>"
+ +"<button class='act soft' id='favBtn' onclick=\"toggleFav('"+id+"')\">"+(isFav?"⭐ في المفضلة":"☆ أضف للمفضلة")+"</button></div>"
+ +"<iframe class='player' id='ytplayer' src='https://www.youtube-nocookie.com/embed/"+l.yt+"?rel=0&playsinline=1&enablejsapi=1' title='"+l.title+"'"
  +" allow='accelerometer;autoplay;encrypted-media;picture-in-picture' allowfullscreen referrerpolicy='strict-origin-when-cross-origin'></iframe>"
  +"<h2>"+l.title+"</h2><p class='muted'>"+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</p>"
- +"<div class='row'><button class='act' onclick=\"completeLesson('"+id+"')\">"+(isDone?"أُكمل الدرس ✓":"أكملت الدرس ✓")+"</button>"
- +"<button class='act soft' onclick=\"toggleFav('"+id+"')\">"+(isFav?"⭐ في المفضلة":"☆ أضف للمفضلة")+"</button></div>"
  +(l.quiz?"<div class='card' style='margin-top:18px'><h3>سؤال سريع 🌟</h3><p>"+l.quiz.q+"</p>"
  +"<div class='choices'>"+l.quiz.choices.map(function(c){return "<button class='choice' onclick=\"answer(this,'"+id+"','"+c+"')\">"+c+"</button>"}).join("")+"</div>"
  +"<p id='qmsg'></p></div>"
  :"<div class='card' style='margin-top:18px'><h3>ردّد مع الفيديو 🗣</h3><p>استمع إلى الكلمات وردّدها بصوت عالٍ، ثم أعد المشاهدة مرة أخرى.</p></div>")}
-function completeLesson(id){const l=LESSONS.find(function(x){return x.id===id});
- if(!done.includes(id)){done.push(id);store.set("done",done);track("lesson_complete",l)}toast("أحسنت! أكملت الدرس 🎉");lessonView(id)}
+function markComplete(id){const l=LESSONS.find(function(x){return x.id===id});
+ if(done.includes(id))return false;done.push(id);store.set("done",done);track("lesson_complete",l);
+ const b=document.getElementById("doneBtn");if(b)b.textContent="أُكمل الدرس ✓";return true}
+function completeLesson(id){if(markComplete(id))toast("أحسنت! أكملت الدرس 🎉");else toast("هذا الدرس مكتمل من قبل ✓")}
 function toggleFav(id){const l=LESSONS.find(function(x){return x.id===id});
  if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}else{favs.push(id);track("favorite_add",l)}
- store.set("favs",favs);lessonView(id)}
+ store.set("favs",favs);const b=document.getElementById("favBtn");
+ if(b)b.textContent=favs.includes(id)?"⭐ في المفضلة":"☆ أضف للمفضلة";
+ toast(favs.includes(id)?"أُضيف إلى المفضلة ⭐":"حُذف من المفضلة")}
+function toggleFavCard(id,btn){const l=LESSONS.find(function(x){return x.id===id});
+ if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}
+ else{favs.push(id);track("favorite_add",l)}
+ store.set("favs",favs);btn.textContent=favs.includes(id)?"⭐":"☆";
+ toast(favs.includes(id)?"أُضيف إلى المفضلة ⭐":"حُذف من المفضلة")}
 function answer(btn,id,c){const l=LESSONS.find(function(x){return x.id===id}),ok=c===l.quiz.answer;
  btn.className="choice "+(ok?"ok":"no");track(ok?"quiz_correct":"quiz_wrong",l);
  if(ok&&!stars.includes(id)){stars.push(id);store.set("stars",stars)}
@@ -152,20 +160,25 @@ function settings(){app.innerHTML="<button class='back' onclick=\"go('home')\">�
  +"<p>نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
  +"<p class='muted'>لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. "
  +"إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>"
- +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون</p></div>"}
+ +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون • الإصدار 2</p></div>"}
 function setStats(on){statsOn=on;store.set("stats",on);if(!on){queue=[];store.set("queue",[])}else flush();
  toast(on?"تم تفعيل المساهمة في تحسين التطبيق":"تم إيقاف الإحصائيات")}
 function search(q){q=q.trim();if(!q){go("home");return}
  const ls=LESSONS.filter(function(l){return (l.title+" "+l.keys+" "+subj(l.subject).name).includes(q)});
  nav("lessons");app.innerHTML="<h2>نتائج البحث</h2>"+(ls.length?ls.map(lessonCard).join(""):"<div class='card empty'>لا دروس مطابقة بعد 🌱</div>");
  if(!ls.length)track("search_no_result",null)}
-function firstNotice(){if(store.get("notice",false))return;
- document.getElementById("notice").innerHTML="<div class='notice'><p style='font-size:17px;margin-top:0'>"
- +"نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
- +"<div class='row'><button class='act' onclick='closeNotice(true)'>حسناً</button>"
- +"<button class='act soft' onclick='closeNotice(false)'>إيقاف الإحصائيات</button></div></div>"}
-function closeNotice(on){store.set("notice",true);document.getElementById("notice").innerHTML="";setStats(on)}
-go("home");firstNotice();track("app_open",null);
+let currentLesson=null,ytPlayer=null,ytTimer=null;
+function setupPlayer(id){currentLesson=id;clearInterval(ytTimer);
+ function make(){if(!window.YT||!YT.Player)return;
+  ytPlayer=new YT.Player("ytplayer",{events:{onStateChange:function(e){
+   if(e.data===YT.PlayerState.ENDED&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس 🎉")}}});
+  ytTimer=setInterval(function(){try{const d=ytPlayer.getDuration(),t=ytPlayer.getCurrentTime();
+   if(d>0&&t/d>=0.9&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس 🎉")}catch(err){}},3000)}
+ if(window.YT&&YT.Player)make();
+ else{const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";
+  window.onYouTubeIframeAPIReady=make;document.head.appendChild(tag)}}
+const _lessonView=lessonView;lessonView=function(id){_lessonView(id);setupPlayer(id)};
+go("home");track("app_open",null);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
