@@ -1,25 +1,6 @@
 {
- "version": 1,
+ "version": 2,
  "lessons": [
-  {
-   "id": "arabic-sheen",
-   "subject": "arabic",
-   "section": "letters",
-   "title": "حرف الشين بالحركات والمدود والتنوين",
-   "yt": "QW7Se89DLK0",
-   "thumb": "thumb-sheen.jpg",
-   "dur": "3:05",
-   "keys": "شين حركات مدود تنوين قراءة",
-   "quiz": {
-    "q": "ما صوت حرف الشين مع الفتحة؟",
-    "choices": [
-     "شَ",
-     "شُ",
-     "شِ"
-    ],
-    "answer": "شَ"
-   }
-  },
   {
    "id": "french-week-3",
    "subject": "french",
@@ -32,23 +13,136 @@
    "quiz": null
   },
   {
-   "id": "math-decompose-9",
+   "id": "arabic-alef-v1-ce8f60d5-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الألف — أتعلم بهدوء",
+   "yt": "-RrGNHW9-6s",
+   "thumb": "",
+   "dur": "0:47",
+   "keys": "حرف الألف — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-ba-v5-6db1c8a9-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الباء — أتعلم بهدوء",
+   "yt": "vLsQViGkqyM",
+   "thumb": "",
+   "dur": "0:51",
+   "keys": "حرف الباء — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-dal-v1-39211d51-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الدال — أتعلم بهدوء",
+   "yt": "NCMqqb4gbE8",
+   "thumb": "",
+   "dur": "0:53",
+   "keys": "حرف الدال — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-ra-v2-fe1bfd6c-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الراء — أتعلم بهدوء",
+   "yt": "fCYwHr6w0mU",
+   "thumb": "",
+   "dur": "0:55",
+   "keys": "حرف الراء — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-sin-v2-1d7e6c77-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف السين — أتعلم بهدوء",
+   "yt": "jikspT155gk",
+   "thumb": "",
+   "dur": "1:01",
+   "keys": "حرف السين — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-fa-v2-95010b84-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الفاء — أتعلم بهدوء",
+   "yt": "YflFt8qb61c",
+   "thumb": "",
+   "dur": "1:04",
+   "keys": "حرف الفاء — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "arabic-mim-v2-cf9a1c40-mp4",
+   "subject": "arabic",
+   "section": "calm",
+   "title": "حرف الميم — أتعلم بهدوء",
+   "yt": "rkSEZ6VJB48",
+   "thumb": "",
+   "dur": "1:06",
+   "keys": "حرف الميم — أتعلم بهدوء",
+   "quiz": null
+  },
+  {
+   "id": "ba-letter-4c872f93-mp4",
+   "subject": "arabic",
+   "section": "letters",
+   "title": "حرف الباء بالحركات والمدود والتنوين",
+   "yt": "wu3hZn29ekk",
+   "thumb": "",
+   "dur": "3:05",
+   "keys": "حرف الباء بالحركات والمدود والتنوين",
+   "quiz": null
+  },
+  {
+   "id": "ta-letter-162b8c0f-mp4",
+   "subject": "arabic",
+   "section": "letters",
+   "title": "حرف التاء بالحركات والمدود والتنوين",
+   "yt": "MsV7OuiDAaI",
+   "thumb": "",
+   "dur": "3:00",
+   "keys": "حرف التاء بالحركات والمدود والتنوين",
+   "quiz": null
+  },
+  {
+   "id": "dal-letter-v6-48e394d6-mp4",
+   "subject": "arabic",
+   "section": "letters",
+   "title": "حرف الدال بالحركات والمدود والتنوين",
+   "yt": "GsI7fqg0Fsw",
+   "thumb": "",
+   "dur": "3:05",
+   "keys": "حرف الدال بالحركات والمدود والتنوين",
+   "quiz": null
+  },
+  {
+   "id": "shin-letter-7a9a5bcc-mp4",
+   "subject": "arabic",
+   "section": "letters",
+   "title": "حرف الشين بالحركات والمدود والتنوين",
+   "yt": "QW7Se89DLK0",
+   "thumb": "",
+   "dur": "3:05",
+   "keys": "حرف الشين بالحركات والمدود والتنوين",
+   "quiz": null
+  },
+  {
+   "id": "tafkik-aladad-9-reels-14c1e895-mp4",
    "subject": "math",
    "section": "unit-1",
    "title": "تفكيك العدد 9 بطريقة سهلة",
    "yt": "T2ilISpWP2E",
-   "thumb": "thumb-math9.jpg",
-   "dur": "",
-   "keys": "تفكيك عدد تسعة رياضيات جمع",
-   "quiz": {
-    "q": "ما العدد الذي يكمل 4 ليصبح المجموع 9؟",
-    "choices": [
-     "4",
-     "5",
-     "6"
-    ],
-    "answer": "5"
-   }
+   "thumb": "",
+   "dur": "1:11",
+   "keys": "تفكيك العدد 9 بطريقة سهلة",
+   "quiz": null
   }
  ]
 }
