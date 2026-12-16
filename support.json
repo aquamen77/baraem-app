@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "subjects": {
+  "arabic": {
+   "enabled": true,
+   "skill": "الحركات القصيرة",
+   "skillDesc": "الحروف والحركات القصيرة",
+   "planLessons": [
+    "ba-letter-4c872f93-mp4",
+    "shin-letter-7a9a5bcc-mp4",
+    "meem-letter-13c25b70-mp4",
+    "sad-letter-ebb44ab0-mp4",
+    "ta-letter-162b8c0f-mp4",
+    "dal-letter-v6-48e394d6-mp4",
+    "lam-letter-4dcb7136-mp4",
+    "nun-letter-71c01db3-mp4"
+   ],
+   "skillLabels": {
+    "letters": "تمييز الحروف",
+    "vowels": "الحركات القصيرة: الفتحة، الكسرة، الضمة"
+   },
+   "questions": [
+    {
+     "id": "ar-1",
+     "prompt": "استمع، ثم اختر الحرف الذي تسمعه",
+     "say": "بَ",
+     "choices": [
+      "ب",
+      "ت",
+      "ن"
+     ],
+     "answer": "ب",
+     "skill": "letters"
+    },
+    {
+     "id": "ar-2",
+     "prompt": "استمع، ثم اختر الحرف الذي تسمعه",
+     "say": "شَ",
+     "choices": [
+      "س",
+      "ش",
+      "ص"
+     ],
+     "answer": "ش",
+     "skill": "letters"
+    },
+    {
+     "id": "ar-3",
+     "prompt": "استمع، ثم اختر الحرف الذي تسمعه",
+     "say": "مَ",
+     "choices": [
+      "م",
+      "ن",
+      "ل"
+     ],
+     "answer": "م",
+     "skill": "letters"
+    },
+    {
+     "id": "ar-4",
+     "prompt": "استمع، ثم اختر الحرف الذي تسمعه",
+     "say": "صَ",
+     "choices": [
+      "س",
+      "ض",
+      "ص"
+     ],
+     "answer": "ص",
+     "skill": "letters"
+    },
+    {
+     "id": "ar-5",
+     "prompt": "اختر الكلمة التي تبدأ بصوت بَ",
+     "say": "بَ",
+     "choices": [
+      "بَطَّة",
+      "بِنت",
+      "بُرج"
+     ],
+     "answer": "بَطَّة",
+     "skill": "vowels"
+    },
+    {
+     "id": "ar-6",
+     "prompt": "اختر الكلمة التي تبدأ بصوت مِ",
+     "say": "مِ",
+     "choices": [
+      "مَلِك",
+      "مِفتاح",
+      "مُعَلِّم"
+     ],
+     "answer": "مِفتاح",
+     "skill": "vowels"
+    },
+    {
+     "id": "ar-7",
+     "prompt": "اختر الكلمة التي تبدأ بصوت تُ",
+     "say": "تُ",
+     "choices": [
+      "تَمر",
+      "تِين",
+      "تُفّاح"
+     ],
+     "answer": "تُفّاح",
+     "skill": "vowels"
+    },
+    {
+     "id": "ar-8",
+     "prompt": "ما صوت الشين مع الفتحة؟",
+     "say": "شَ",
+     "choices": [
+      "شَ",
+      "شِ",
+      "شُ"
+     ],
+     "answer": "شَ",
+     "skill": "vowels"
+    },
+    {
+     "id": "ar-9",
+     "prompt": "ما صوت الميم مع الكسرة؟",
+     "say": "مِ",
+     "choices": [
+      "مَ",
+      "مِ",
+      "مُ"
+     ],
+     "answer": "مِ",
+     "skill": "vowels"
+    },
+    {
+     "id": "ar-10",
+     "prompt": "اختر الكلمة التي تبدأ بصوت صُ",
+     "say": "صُ",
+     "choices": [
+      "صَباح",
+      "صِفر",
+      "صُندوق"
+     ],
+     "answer": "صُندوق",
+     "skill": "vowels"
+    }
+   ]
+  },
+  "math": {
+   "enabled": false,
+   "skill": "الأعداد والمقارنة",
+   "skillDesc": "الأعداد والمقارنة",
+   "planLessons": [],
+   "skillLabels": {},
+   "questions": []
+  },
+  "french": {
+   "enabled": false,
+   "skill": "الحروف والكلمات الفرنسية",
+   "skillDesc": "الحروف والكلمات الفرنسية",
+   "planLessons": [
+    "lecon_B-mp4",
+    "lecon_D-mp4",
+    "lecon_F-mp4",
+    "lecon_J-mp4",
+    "lecon_L-mp4",
+    "french-week-3",
+    "se_presenter-mp4"
+   ],
+   "skillLabels": {},
+   "questions": []
+  }
+ }
+}

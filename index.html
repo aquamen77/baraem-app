@@ -4,61 +4,149 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>براعم التعلّم | الأول ابتدائي</title>
-<meta name="theme-color" content="#005cc8">
+<meta name="theme-color" content="#0a2678">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="براعم التعلّم">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff8e8;color:#232d46;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-header{background:linear-gradient(180deg,#2f9be8,#005cc8);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 28px 28px}
-.top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;border-radius:50%;border:3px solid #fff}
-.brand h1{font-size:25px;margin:0}.brand p{margin:2px 0 0;opacity:.92}
-.gear{background:rgba(255,255,255,.2);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px}
-.search{margin-top:16px;background:#fff;border-radius:16px;display:flex;align-items:center;padding:0 14px}
-.search input{flex:1;border:0;outline:0;font-size:17px;padding:15px 8px;background:transparent}
-main{padding:18px;max-width:640px;margin:auto}
-h2{font-size:21px;margin:20px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border:1px solid #eadfc8;border-radius:22px;padding:18px;box-shadow:0 3px 12px rgba(90,70,20,.06)}
-.subject{cursor:pointer}.subject .ico{font-size:42px}.subject h3{margin:8px 0 4px;font-size:21px}
-.muted{color:#778198}.bar{height:9px;background:#eee4cf;border-radius:99px;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;background:#18a957;border-radius:99px}
-.lesson{display:flex;gap:14px;align-items:center;cursor:pointer;margin-bottom:12px}
-.lesson img{width:76px;height:96px;object-fit:cover;border-radius:14px}
-.lesson h3{margin:0 0 6px;font-size:18px;line-height:1.45}
-.badge{display:inline-block;background:#e8f3ff;color:#005cc8;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
-.badge.soon{background:#fff1d6;color:#9a6200}.badge.done{background:#e4f6ec;color:#0d7a43}
-button.act{background:#005cc8;color:#fff;border:0;border-radius:16px;padding:15px 20px;font-size:17px;font-weight:700;width:100%}
-button.soft{background:#eef2f8;color:#232d46}
-.row{display:flex;gap:12px}.row>*{flex:1}
-.player{aspect-ratio:9/16;max-height:68vh;width:100%;border:0;border-radius:22px;background:#000}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.choice{font-size:30px;padding:16px;border-radius:18px;border:2px solid #d9e4f2;background:#fff}
-.choice.ok{background:#e4f6ec;border-color:#18a957}.choice.no{background:#ffe9e9;border-color:#d94b4b}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eadfc8;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
-nav button{background:none;border:0;font-size:14px;color:#778198;padding:6px}nav button b{display:block;font-size:23px}
-nav button.on{color:#005cc8;font-weight:800}
-.notice{position:fixed;left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));background:#fff;border:1px solid #eadfc8;border-radius:22px;padding:18px;box-shadow:0 10px 35px rgba(0,0,0,.18);z-index:30}
-.switch{position:relative;width:62px;height:36px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2}
+:root{--navy:#0a2678;--blue:#005cc8;--orange:#f57c00;--yellow:#ffc400;--ink:#1c2648;--mut:#707c96;--border:#e4ebf8;--bg:#fafbff;--green:#18a957;--cream:#fff3d9}
+body{margin:0;font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer}
+header{position:relative;background:linear-gradient(180deg,#0a2678,#005cc8);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 52px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:62px;height:62px;border-radius:50%;border:3px solid #fff;flex:none;background:#fff}
+.brand h1{font-size:27px;font-weight:900;margin:0;line-height:1.25}
+.brand p{margin:0;opacity:.92;font-size:15px;font-weight:600}
+.gear{background:rgba(255,255,255,.18);border:0;color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.gear svg{width:26px;height:26px}
+.search{max-width:640px;margin:16px auto 0;background:#fff;border-radius:99px;display:flex;align-items:center;padding:0 18px;box-shadow:0 6px 18px rgba(4,24,80,.25)}
+.search svg{width:24px;height:24px;color:#7d8aa5;flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;font-weight:600;padding:14px 10px;background:transparent;color:var(--ink)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:36px;display:block}
+main{padding:6px 18px 18px;max-width:640px;margin:auto}
+h2.sec{font-size:23px;font-weight:900;margin:20px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec:before{content:"";width:6px;height:28px;border-radius:3px;background:var(--orange)}
+.card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:18px;box-shadow:0 4px 16px rgba(30,50,110,.07)}
+.muted{color:var(--mut)}
+.bar{height:9px;background:#e8eef8;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.subject{position:relative;background:#fff;border:1px solid var(--border);border-radius:24px;padding:18px 10px 16px;text-align:center;box-shadow:0 4px 16px rgba(30,50,110,.07);cursor:pointer}
+.subject .tile{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;display:grid;place-items:center;font-size:32px;font-weight:900}
+.subject h3{margin:0 0 12px;font-size:20px;font-weight:900}
+.newbadge{position:absolute;top:10px;inset-inline-start:10px;background:linear-gradient(180deg,#ff9600,#f57c00);color:#fff;font-size:13px;font-weight:900;border-radius:99px;padding:2px 12px;box-shadow:0 3px 8px rgba(245,124,0,.4);z-index:2}
+.support{margin-top:22px;background:linear-gradient(160deg,#0a2678,#0046a8);border-radius:28px;padding:22px;color:#fff;box-shadow:0 10px 26px rgba(10,38,120,.35);position:relative;overflow:hidden}
+.support .row{display:flex;gap:14px;align-items:center}
+.support .txt{flex:1;min-width:0}
+.support h3{margin:6px 0 6px;font-size:27px;font-weight:900;color:var(--yellow);line-height:1.35}
+.support p{margin:0;font-size:16px;font-weight:600;line-height:1.7}
+.pill{display:inline-block;background:var(--yellow);color:#3c2a00;font-weight:900;font-size:14px;border-radius:99px;padding:3px 14px}
+.mag{width:104px;height:104px;flex:none}
+.btn{display:block;width:100%;border:0;border-radius:99px;padding:15px 20px;font-size:19px;font-weight:900;text-align:center}
+.btn-orange{background:linear-gradient(180deg,#ff9600,#f56a00);color:#fff;box-shadow:0 6px 16px rgba(245,106,0,.35)}
+.support .btn{margin-top:18px}
+.btn-soft{background:#eef2f8;color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btnrow{display:flex;gap:12px}.btnrow>*{flex:1}
+.seccard{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--border);border-radius:26px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,50,110,.07);cursor:pointer}
+.seccard .tile{width:80px;height:92px;flex:none;border-radius:24px;display:grid;place-items:center;font-size:40px;font-weight:900}
+.seccard .mid{flex:1;min-width:0}
+.seccard h3{margin:0;font-size:23px;font-weight:900}
+.seccard .cnt{color:var(--mut);font-weight:600;margin:2px 0 12px}
+.seccard .bar{height:12px}
+.seccard .bar i{background:#102a6e}
+.chev{width:46px;height:58px;flex:none;border-radius:16px;background:#f0f4fc;display:grid;place-items:center;color:#5a6682}
+.chev svg{width:22px;height:22px}
+.soonbadge{display:inline-block;background:#fff1d6;color:#9a6200;font-weight:900;border-radius:99px;padding:3px 16px;font-size:15px}
+.lesson{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,50,110,.07);cursor:pointer}
+.lesson .thumb{width:74px;height:94px;flex:none;border-radius:18px;object-fit:cover}
+.lesson .ltile{width:74px;height:94px;flex:none;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:40px;font-weight:900;background:linear-gradient(170deg,#0a2678,#005cc8)}
+.lesson .mid{flex:1;min-width:0}
+.lesson h3{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.55}
+.lesson h3.new{color:var(--orange)}
+.badge{display:inline-block;background:#e8f3ff;color:var(--blue);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;margin:0 0 6px 6px}
+.badge.new{background:#fff1d6;color:#9a6200}
+.badge.done{background:#e4f6ec;color:#0d7a43}
+.lesson .dur{color:var(--mut);font-weight:600;font-size:14px}
+.starbtn{margin-inline-start:auto;background:#fff7e0;border:0;width:52px;height:52px;border-radius:50%;font-size:27px;flex:none;color:#f5a600;line-height:1}
+.playcard{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#102a6e,#06184a);color:#fff;padding:30px 22px 22px;text-align:center;box-shadow:0 12px 28px rgba(10,38,120,.35)}
+.playcard:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 42%,transparent 0 52px,rgba(255,255,255,.13) 52px 54px)}
+.playcard .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffb740}
+.playcard .big{position:relative;font-size:118px;font-weight:900;line-height:1.15;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.playcard .sub{position:relative;font-size:20px;font-weight:800;margin:4px 0 20px}
+.playcard .prow{position:relative;display:flex;justify-content:flex-start}
+.playbtn{background:var(--yellow);color:#282008;border:0;border-radius:99px;padding:13px 30px;font-size:19px;font-weight:900;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(255,196,0,.35)}
+.playbtn svg{width:18px;height:18px}
+.player{display:block;margin:auto;aspect-ratio:9/16;max-height:70vh;width:min(100%,calc(70vh*9/16));border:0;border-radius:24px;background:#000;box-shadow:0 12px 28px rgba(10,38,120,.3)}
+h2.title{font-size:24px;font-weight:900;margin:20px 0 8px;line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.choice{font-size:32px;font-weight:800;padding:16px 6px;border-radius:20px;border:3px solid #d9e4f2;background:#fff;color:var(--ink)}
+.choice.ok{background:#e4f6ec;border-color:var(--green)}
+.choice.no{background:#ffe9e9;border-color:#d94b4b}
+.nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e8f0ff;border-radius:20px;padding:16px 20px;margin-top:18px;font-size:19px;font-weight:900;color:var(--navy);cursor:pointer;border:0;width:100%;text-align:right}
+.nextbar svg{width:22px;height:22px;flex:none}
+.parent{background:#fff0cd;border:2px solid #ffb340;border-radius:24px;padding:18px;margin-top:18px}
+.parent h3{margin:0 0 8px;color:#8a5200;font-size:20px;font-weight:900}
+.parent p{margin:0;font-weight:600;line-height:1.9}
+.dots{display:flex;gap:8px;justify-content:flex-start;margin:18px 0 8px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#dbe4f2}
+.dots i.on{background:var(--orange)}
+.qcard{background:#f0f7ff;border:1px solid var(--border);border-radius:26px;padding:24px 18px;text-align:center;margin-top:14px}
+.qcard .prompt{font-size:25px;font-weight:900;color:var(--blue);line-height:1.6;margin:0}
+.listen{margin:18px auto 4px;width:76px;height:60px;border:0;border-radius:99px;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(245,124,0,.4)}
+.listen svg{width:30px;height:30px}
+.sayhint{color:var(--mut);font-weight:700;margin-top:10px;font-size:15px}
+.bigchoices{display:grid;gap:14px;margin-top:20px}
+.bigchoice{font-size:36px;font-weight:900;padding:18px;border-radius:22px;border:2px solid var(--border);background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(30,50,110,.06)}
+.encourage{text-align:center;color:var(--green);font-size:21px;font-weight:900;min-height:34px;margin-top:18px}
+.result{border-radius:26px;padding:20px;margin-bottom:16px;border:2px solid}
+.result.good{background:#e8f8ee;border-color:#aae1be}
+.result.train{background:#fff0cd;border-color:#ffb340}
+.result h3{margin:0 0 6px;font-size:22px;font-weight:900}
+.result.good h3{color:#0d7a43}.result.train h3{color:#8a5200}
+.result p{margin:0 0 14px;font-size:18px;font-weight:700}
+.result .bar{height:12px}.result.good .bar i{background:var(--green)}.result.train .bar i{background:var(--orange)}
+.day{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:14px 18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(30,50,110,.06)}
+.day.today{background:#fff0cd;border:2px solid #ffb340}
+.day .mid{flex:1;min-width:0}
+.day h3{margin:0;font-size:19px;font-weight:900;color:var(--blue)}
+.day.today h3{color:var(--orange)}
+.day p{margin:2px 0 0;color:var(--mut);font-weight:600}
+.todaybadge{background:linear-gradient(180deg,#ff9600,#f56a00);color:#fff;font-weight:900;border-radius:99px;padding:3px 16px;font-size:14px;flex:none}
+.daydone{color:var(--green);font-size:26px;font-weight:900;flex:none}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:616px;margin:auto;background:#fff;border:1px solid var(--border);border-radius:30px;box-shadow:0 10px 30px rgba(30,50,110,.16);display:grid;grid-template-columns:repeat(4,1fr);padding:8px;z-index:20}
+nav button{background:none;border:0;padding:0;color:#5a6682}
+nav .pill{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:22px;font-size:14px;font-weight:700}
+nav .pill svg{width:26px;height:26px}
+nav button.on{color:#9a5200}
+nav button.on .pill{background:var(--cream);font-weight:900}
+.back{background:none;border:0;color:var(--blue);font-size:18px;font-weight:900;padding:14px 0 2px}
+.empty{text-align:center;padding:38px 18px;font-size:18px;font-weight:700}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;z-index:40;display:none;white-space:nowrap;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.switch{position:relative;width:62px;height:36px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2;cursor:pointer}
 .switch i{position:absolute;inset:0;background:#cfd6e2;border-radius:99px;transition:.2s}
 .switch i:after{content:"";position:absolute;top:4px;right:4px;width:28px;height:28px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked+i{background:#18a957}.switch input:checked+i:after{transform:translateX(-26px)}
-.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#232d46;color:#fff;padding:12px 20px;border-radius:99px;z-index:40;display:none;white-space:nowrap}
-.back{background:none;border:0;color:#005cc8;font-size:17px;font-weight:700;padding:0 0 12px}
-.empty{text-align:center;padding:36px 18px;font-size:18px}
+.switch input:checked+i{background:var(--green)}
+.switch input:checked+i:after{transform:translateX(-26px)}
+@media (max-width:380px){.brand h1{font-size:23px}.subject h3{font-size:17px}.support h3{font-size:23px}.mag{width:84px;height:84px}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <div class="brand"><img src="icon-192.png" alt=""><div><h1>براعم التعلّم</h1><p>الأول ابتدائي • نتعلّم خطوة بخطوة</p></div></div>
-    <button class="gear" onclick="go('settings')" aria-label="الإعدادات">⚙</button>
+    <div class="brand"><img src="icon-192.png" alt=""><div><h1>براعم التعلّم</h1><p>الأول ابتدائي - نتعلّم خطوة بخطوة</p></div></div>
+    <button class="gear" onclick="go('settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
   </div>
-  <div class="search"><span>🔎</span><input id="q" placeholder="ابحث عن درس…" oninput="search(this.value)"></div>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg><input id="q" placeholder="ابحث عن درس أو حرف أو كلمة" oninput="search(this.value)"></div>
+  <svg class="wave" viewBox="0 0 100 36" preserveAspectRatio="none"><path d="M0,36 L0,22 Q25,2 50,16 Q75,30 100,10 L100,36 Z" fill="#fafbff"/></svg>
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
@@ -66,122 +154,308 @@ nav button.on{color:#005cc8;font-weight:800}
 <script>
 const STATS_URL="https://baraem-stats.ahmedtifou.workers.dev/events";
 const SUBJECTS=[
- {id:"arabic",name:"العربية",ico:"📖",sections:[["letters","الحروف"],["stories","الحكايات"],["calm","أتعلم بهدوء"]]},
- {id:"french",name:"الفرنسية",ico:"🇫🇷",sections:[["letters","الحروف"],["words","الكلمات"],["speaking","التحدث"],["review","المراجعة"]]},
- {id:"math",name:"الرياضيات",ico:"🔢",sections:[["unit-1","الوحدة الأولى"],["unit-2","الوحدة الثانية"],["unit-3","الوحدة الثالثة"],["unit-4","الوحدة الرابعة"],["unit-5","الوحدة الخامسة"]]}
+ {id:"arabic",name:"العربية",ico:"ع",color:"#005cc8",tint:"#e3eefc",sections:[
+   ["letters","الحروف","ع","#005cc8","#e3eefc"],["stories","الحكايات","ق","#f57c00","#fff0dd"],["calm","أتعلم بهدوء","ه","#18a957","#e2f5e9"]]},
+ {id:"math",name:"الرياضيات",ico:"7",color:"#f57c00",tint:"#fff0dd",sections:[
+   ["unit-1","الوحدة الأولى","1","#f57c00","#fff0dd"],["unit-2","الوحدة الثانية","2","#f57c00","#fff0dd"],
+   ["unit-3","الوحدة الثالثة","3","#f57c00","#fff0dd"],["unit-4","الوحدة الرابعة","4","#f57c00","#fff0dd"],
+   ["unit-5","الوحدة الخامسة","5","#f57c00","#fff0dd"]]},
+ {id:"french",name:"الفرنسية",ico:"Fr",color:"#18a957",tint:"#e2f5e9",sections:[
+   ["letters","الحروف","B","#18a957","#e2f5e9"],["words","الكلمات","Mot","#18a957","#e2f5e9"],
+   ["speaking","التحدث","Je","#18a957","#e2f5e9"],["review","المراجعة","✓","#18a957","#e2f5e9"]]}
 ];
-let LESSONS=[
- {id:"arabic-sheen",subject:"arabic",section:"letters",title:"حرف الشين بالحركات والمدود والتنوين",yt:"QW7Se89DLK0",thumb:"thumb-sheen.jpg",dur:"3:05",keys:"شين حركات مدود تنوين قراءة",quiz:{q:"ما صوت حرف الشين مع الفتحة؟",choices:["شَ","شُ","شِ"],answer:"شَ"}},
- {id:"french-week-3",subject:"french",section:"words",title:"مفردات الفرنسية للأطفال - الأسبوع 3",yt:"HJo-JvcDgic",thumb:"thumb-french3.jpg",dur:"",keys:"فرنسية مفردات كلمات أسبوع",quiz:null},
- {id:"math-decompose-9",subject:"math",section:"unit-1",title:"تفكيك العدد 9 بطريقة سهلة",yt:"T2ilISpWP2E",thumb:"thumb-math9.jpg",dur:"",keys:"تفكيك عدد تسعة رياضيات جمع",quiz:{q:"ما العدد الذي يكمل 4 ليصبح المجموع 9؟",choices:["4","5","6"],answer:"5"}}
-];
-const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("baraem-"+k));return v===null||v===undefined?d:v}catch(e){return d}},set(k,v){localStorage.setItem("baraem-"+k,JSON.stringify(v))}};
+let LESSONS=[{"id": "french-week-3", "subject": "french", "section": "words", "title": "مفردات الفرنسية للأطفال - الأسبوع 3", "yt": "HJo-JvcDgic", "thumb": "thumb-french3.jpg", "dur": "", "keys": "فرنسية مفردات كلمات أسبوع", "quiz": null}, {"id": "arabic-alef-v1-ce8f60d5-mp4", "subject": "arabic", "section": "calm", "title": "حرف الألف — أتعلم بهدوء", "yt": "-RrGNHW9-6s", "thumb": "", "dur": "0:47", "keys": "حرف الألف — أتعلم بهدوء", "quiz": null}, {"id": "arabic-ba-v5-6db1c8a9-mp4", "subject": "arabic", "section": "calm", "title": "حرف الباء — أتعلم بهدوء", "yt": "vLsQViGkqyM", "thumb": "", "dur": "0:51", "keys": "حرف الباء — أتعلم بهدوء", "quiz": null}, {"id": "arabic-dal-v1-39211d51-mp4", "subject": "arabic", "section": "calm", "title": "حرف الدال — أتعلم بهدوء", "yt": "NCMqqb4gbE8", "thumb": "", "dur": "0:53", "keys": "حرف الدال — أتعلم بهدوء", "quiz": null}, {"id": "arabic-ra-v2-fe1bfd6c-mp4", "subject": "arabic", "section": "calm", "title": "حرف الراء — أتعلم بهدوء", "yt": "fCYwHr6w0mU", "thumb": "", "dur": "0:55", "keys": "حرف الراء — أتعلم بهدوء", "quiz": null}, {"id": "arabic-sin-v2-1d7e6c77-mp4", "subject": "arabic", "section": "calm", "title": "حرف السين — أتعلم بهدوء", "yt": "jikspT155gk", "thumb": "", "dur": "1:01", "keys": "حرف السين — أتعلم بهدوء", "quiz": null}, {"id": "arabic-fa-v2-95010b84-mp4", "subject": "arabic", "section": "calm", "title": "حرف الفاء — أتعلم بهدوء", "yt": "YflFt8qb61c", "thumb": "", "dur": "1:04", "keys": "حرف الفاء — أتعلم بهدوء", "quiz": null}, {"id": "arabic-mim-v2-cf9a1c40-mp4", "subject": "arabic", "section": "calm", "title": "حرف الميم — أتعلم بهدوء", "yt": "rkSEZ6VJB48", "thumb": "", "dur": "1:06", "keys": "حرف الميم — أتعلم بهدوء", "quiz": null}, {"id": "ba-letter-4c872f93-mp4", "subject": "arabic", "section": "letters", "title": "حرف الباء بالحركات والمدود والتنوين", "yt": "wu3hZn29ekk", "thumb": "", "dur": "3:05", "keys": "حرف الباء بالحركات والمدود والتنوين", "quiz": null}, {"id": "ta-letter-162b8c0f-mp4", "subject": "arabic", "section": "letters", "title": "حرف التاء بالحركات والمدود والتنوين", "yt": "MsV7OuiDAaI", "thumb": "", "dur": "3:00", "keys": "حرف التاء بالحركات والمدود والتنوين", "quiz": null}, {"id": "dal-letter-v6-48e394d6-mp4", "subject": "arabic", "section": "letters", "title": "حرف الدال بالحركات والمدود والتنوين", "yt": "GsI7fqg0Fsw", "thumb": "", "dur": "3:05", "keys": "حرف الدال بالحركات والمدود والتنوين", "quiz": null}, {"id": "shin-letter-7a9a5bcc-mp4", "subject": "arabic", "section": "letters", "title": "حرف الشين بالحركات والمدود والتنوين", "yt": "QW7Se89DLK0", "thumb": "", "dur": "3:05", "keys": "حرف الشين بالحركات والمدود والتنوين", "quiz": null}, {"id": "tafkik-aladad-9-reels-14c1e895-mp4", "subject": "math", "section": "unit-1", "title": "تفكيك العدد 9 بطريقة سهلة", "yt": "T2ilISpWP2E", "thumb": "", "dur": "1:11", "keys": "تفكيك العدد 9 بطريقة سهلة", "quiz": null}, {"id": "dhal-letter-v2-f282969d-mp4", "subject": "arabic", "section": "letters", "title": "حرف الذال بالحركات والمدود والتنوين", "yt": "-1ms7o4ttsg", "thumb": "", "dur": "3:00", "keys": "حرف الذال بالحركات والمدود والتنوين", "quiz": null}, {"id": "ra-letter-e3a89c98-mp4", "subject": "arabic", "section": "letters", "title": "حرف الراء بالحركات والمدود والتنوين", "yt": "CHl6bGHhNjE", "thumb": "", "dur": "3:00", "keys": "حرف الراء بالحركات والمدود والتنوين", "quiz": null}, {"id": "zay-letter-69b95618-mp4", "subject": "arabic", "section": "letters", "title": "حرف الزاي بالحركات والمدود والتنوين", "yt": "FvXzucRqMq8", "thumb": "", "dur": "3:05", "keys": "حرف الزاي بالحركات والمدود والتنوين", "quiz": null}, {"id": "sin-letter-f4519d14-mp4", "subject": "arabic", "section": "letters", "title": "حرف السين بالحركات والمدود والتنوين", "yt": "kt-H2ESOvCA", "thumb": "", "dur": "3:02", "keys": "حرف السين بالحركات والمدود والتنوين", "quiz": null}, {"id": "sad-letter-ebb44ab0-mp4", "subject": "arabic", "section": "letters", "title": "حرف الصاد بالحركات والمدود والتنوين", "yt": "UePa6UZtyAw", "thumb": "", "dur": "3:04", "keys": "حرف الصاد بالحركات والمدود والتنوين", "quiz": null}, {"id": "dad-letter-2076b014-mp4", "subject": "arabic", "section": "letters", "title": "حرف الضاد بالحركات والمدود والتنوين", "yt": "E07iB58I7-o", "thumb": "", "dur": "3:02", "keys": "حرف الضاد بالحركات والمدود والتنوين", "quiz": null}, {"id": "ta2-letter-a78275f2-mp4", "subject": "arabic", "section": "letters", "title": "حرف الطاء بالحركات والمدود والتنوين", "yt": "pCFAo0Jg7FY", "thumb": "", "dur": "3:00", "keys": "حرف الطاء بالحركات والمدود والتنوين", "quiz": null}, {"id": "ayn-letter-a4a12d14-mp4", "subject": "arabic", "section": "letters", "title": "حرف العين بالحركات والمدود والتنوين", "yt": "YKDF4S8DuIM", "thumb": "", "dur": "3:01", "keys": "حرف العين بالحركات والمدود والتنوين", "quiz": null}, {"id": "fa-letter-47474a0c-mp4", "subject": "arabic", "section": "letters", "title": "حرف الفاء بالحركات والمدود والتنوين", "yt": "ildwGma4xgc", "thumb": "", "dur": "3:00", "keys": "حرف الفاء بالحركات والمدود والتنوين", "quiz": null}, {"id": "lam-letter-4dcb7136-mp4", "subject": "arabic", "section": "letters", "title": "حرف اللام بالحركات والمدود والتنوين", "yt": "oYk_-E0gcX4", "thumb": "", "dur": "3:04", "keys": "حرف اللام بالحركات والمدود والتنوين", "quiz": null}, {"id": "meem-letter-13c25b70-mp4", "subject": "arabic", "section": "letters", "title": "حرف الميم بالحركات والمدود والتنوين", "yt": "EmJ4lpslYaA", "thumb": "", "dur": "3:05", "keys": "حرف الميم بالحركات والمدود والتنوين", "quiz": null, "added": "2026-12-15"}, {"id": "nun-letter-71c01db3-mp4", "subject": "arabic", "section": "letters", "title": "حرف النون بالحركات والمدود والتنوين", "yt": "uOaM5FfmgHs", "thumb": "", "dur": "3:04", "keys": "حرف النون بالحركات والمدود والتنوين", "quiz": null, "added": "2026-12-15"}, {"id": "حكاية-انا-ايضا-أستطيع-mp4", "subject": "arabic", "section": "stories", "title": "حكاية أنا ايضا أستطيع", "yt": "NMo6X6gRcxI", "thumb": "", "dur": "3:02", "keys": "حكاية أنا ايضا أستطيع", "quiz": null, "added": "2026-12-15"}, {"id": "حكاية-المفاجأة-السارة-mp4", "subject": "arabic", "section": "stories", "title": "حكاية المفاجأة السارة", "yt": "u2bSLvjVZQE", "thumb": "", "dur": "2:16", "keys": "حكاية المفاجأة السارة", "quiz": null, "added": "2026-12-15"}, {"id": "se_presenter-mp4", "subject": "french", "section": "speaking", "title": "أقدّم نفسي بالفرنسية", "yt": "vWz2aB7UPY4", "thumb": "", "dur": "0:21", "keys": "أقدّم نفسي بالفرنسية", "quiz": null, "added": "2026-12-15"}, {"id": "lecon_B-mp4", "subject": "french", "section": "letters", "title": "الحرف الفرنسي B — النطق والقراءة", "yt": "XaMbLFYC2Ec", "thumb": "", "dur": "0:40", "keys": "الحرف الفرنسي B — النطق والقراءة", "quiz": null, "added": "2026-12-15"}, {"id": "lecon_D-mp4", "subject": "french", "section": "letters", "title": "الحرف الفرنسي D — النطق والقراءة", "yt": "pKZBJQR16t0", "thumb": "", "dur": "0:40", "keys": "الحرف الفرنسي D — النطق والقراءة", "quiz": null, "added": "2026-12-15"}, {"id": "lecon_F-mp4", "subject": "french", "section": "letters", "title": "الحرف الفرنسي F — النطق والقراءة", "yt": "dQu7N9LLh5M", "thumb": "", "dur": "0:40", "keys": "الحرف الفرنسي F — النطق والقراءة", "quiz": null, "added": "2026-12-15"}, {"id": "lecon_J-mp4", "subject": "french", "section": "letters", "title": "الحرف الفرنسي J — النطق والقراءة", "yt": "hEFfAavsTfY", "thumb": "", "dur": "0:39", "keys": "الحرف الفرنسي J — النطق والقراءة", "quiz": null, "added": "2026-12-15"}, {"id": "lecon_L-mp4", "subject": "french", "section": "letters", "title": "الحرف الفرنسي L — النطق والقراءة", "yt": "vFgIXkosWh4", "thumb": "", "dur": "0:39", "keys": "الحرف الفرنسي L — النطق والقراءة", "quiz": null, "added": "2026-12-15"}];
+let SUPPORT={"version": 1, "subjects": {"arabic": {"enabled": true, "skill": "الحركات القصيرة", "skillDesc": "الحروف والحركات القصيرة", "planLessons": ["ba-letter-4c872f93-mp4", "shin-letter-7a9a5bcc-mp4", "meem-letter-13c25b70-mp4", "sad-letter-ebb44ab0-mp4", "ta-letter-162b8c0f-mp4", "dal-letter-v6-48e394d6-mp4", "lam-letter-4dcb7136-mp4", "nun-letter-71c01db3-mp4"], "skillLabels": {"letters": "تمييز الحروف", "vowels": "الحركات القصيرة: الفتحة، الكسرة، الضمة"}, "questions": [{"id": "ar-1", "prompt": "استمع، ثم اختر الحرف الذي تسمعه", "say": "بَ", "choices": ["ب", "ت", "ن"], "answer": "ب", "skill": "letters"}, {"id": "ar-2", "prompt": "استمع، ثم اختر الحرف الذي تسمعه", "say": "شَ", "choices": ["س", "ش", "ص"], "answer": "ش", "skill": "letters"}, {"id": "ar-3", "prompt": "استمع، ثم اختر الحرف الذي تسمعه", "say": "مَ", "choices": ["م", "ن", "ل"], "answer": "م", "skill": "letters"}, {"id": "ar-4", "prompt": "استمع، ثم اختر الحرف الذي تسمعه", "say": "صَ", "choices": ["س", "ض", "ص"], "answer": "ص", "skill": "letters"}, {"id": "ar-5", "prompt": "اختر الكلمة التي تبدأ بصوت بَ", "say": "بَ", "choices": ["بَطَّة", "بِنت", "بُرج"], "answer": "بَطَّة", "skill": "vowels"}, {"id": "ar-6", "prompt": "اختر الكلمة التي تبدأ بصوت مِ", "say": "مِ", "choices": ["مَلِك", "مِفتاح", "مُعَلِّم"], "answer": "مِفتاح", "skill": "vowels"}, {"id": "ar-7", "prompt": "اختر الكلمة التي تبدأ بصوت تُ", "say": "تُ", "choices": ["تَمر", "تِين", "تُفّاح"], "answer": "تُفّاح", "skill": "vowels"}, {"id": "ar-8", "prompt": "ما صوت الشين مع الفتحة؟", "say": "شَ", "choices": ["شَ", "شِ", "شُ"], "answer": "شَ", "skill": "vowels"}, {"id": "ar-9", "prompt": "ما صوت الميم مع الكسرة؟", "say": "مِ", "choices": ["مَ", "مِ", "مُ"], "answer": "مِ", "skill": "vowels"}, {"id": "ar-10", "prompt": "اختر الكلمة التي تبدأ بصوت صُ", "say": "صُ", "choices": ["صَباح", "صِفر", "صُندوق"], "answer": "صُندوق", "skill": "vowels"}]}, "math": {"enabled": false, "skill": "الأعداد والمقارنة", "skillDesc": "الأعداد والمقارنة", "planLessons": [], "skillLabels": {}, "questions": []}, "french": {"enabled": false, "skill": "الحروف والكلمات الفرنسية", "skillDesc": "الحروف والكلمات الفرنسية", "planLessons": ["lecon_B-mp4", "lecon_D-mp4", "lecon_F-mp4", "lecon_J-mp4", "lecon_L-mp4", "french-week-3", "se_presenter-mp4"], "skillLabels": {}, "questions": []}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("baraem-"+k));return v===null||v===undefined?d:v}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("baraem-"+k,JSON.stringify(v))}catch(e){}}};
 let done=store.get("done",[]),favs=store.get("favs",[]),stars=store.get("stars",[]),last=store.get("last",null);
 let statsOn=store.get("stats",false),queue=store.get("queue",[]);
+let supportState=store.get("support",null);
 function track(event,l){if(!statsOn)return;queue.push({event:event,subject:(l&&l.subject)||"",section:(l&&l.section)||"",lesson_id:(l&&l.id)||""});store.set("queue",queue);flush()}
 function flush(){if(!statsOn||!queue.length||typeof fetch==="undefined")return;const events=queue.splice(0,50);store.set("queue",queue);
- fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({events:events}),keepalive:true}).catch(function(){queue=events.concat(queue);store.set("queue",queue)})}
+ fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({events:events}),keepalive:true})
+ .catch(function(){queue=events.concat(queue);store.set("queue",queue)})}
 const app=document.getElementById("app");
+let curView={name:"home",arg:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function subj(id){return SUBJECTS.find(function(s){return s.id===id})}
-function secName(s,id){return subj(s).sections.find(function(x){return x[0]===id})[1]}
+function secInfo(s,id){const p=subj(s).sections.find(function(x){return x[0]===id});return p?{id:p[0],name:p[1],ico:p[2],color:p[3],tint:p[4]}:{id:id,name:id,ico:"؟",color:"#005cc8",tint:"#e3eefc"}}
+function secName(s,id){return secInfo(s,id).name}
 function lessonsOf(s,sec){return LESSONS.filter(function(l){return l.subject===s&&(!sec||l.section===sec)})}
-function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(function(){el.style.display="none"},2600)}
-function nav(on){document.getElementById("nav").innerHTML=[["home","🏠","الرئيسية"],["lessons","📚","الدروس"],["favs","⭐","المفضلة"],["progress","🌱","تقدّمي"]]
- .map(function(x){return '<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><b>'+x[1]+"</b>"+x[2]+"</button>"}).join("")}
-function lessonCard(l){return '<div class="card lesson" onclick="openLesson(\''+l.id+'\')"><img src="'+l.thumb+'" alt="">'
- +'<div><h3>'+l.title+'</h3><span class="badge">'+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</span> "
- +(done.includes(l.id)?'<span class="badge done">أُكمل ✓</span>':"")+" "+(favs.includes(l.id)?"⭐":"")
- +(l.dur?'<div class="muted">⏱ '+l.dur+"</div>":"")+'</div><button aria-label="المفضلة" style="margin-inline-start:auto;background:#fff7e0;border:0;width:52px;height:52px;border-radius:50%;font-size:26px;flex:none" onclick="event.stopPropagation();toggleFavCard(\''+l.id+'\',this)">'+(favs.includes(l.id)?"⭐":"☆")+"</button></div>"}
-function go(view,arg){window.scrollTo(0,0);nav(["subject","section","lesson"].includes(view)?"lessons":view);
- if(view==="home")home();else if(view==="lessons")allLessons();else if(view==="favs")favView();
- else if(view==="progress")progress();else if(view==="settings")settings();
- else if(view==="subject")subjectView(arg);else if(view==="section")sectionView(arg[0],arg[1]);else if(view==="lesson")lessonView(arg)}
-function home(){const lastL=LESSONS.find(function(l){return l.id===last});
- app.innerHTML=(lastL?"<h2>أكمل من حيث توقفت</h2>"+lessonCard(lastL):"")
- +"<h2>اختر المادة</h2><div class='grid'>"+SUBJECTS.map(function(s){const ls=lessonsOf(s.id),d=ls.filter(function(l){return done.includes(l.id)}).length;
- return "<div class='card subject' onclick=\"go('subject','"+s.id+"')\"><div class='ico'>"+s.ico+"</div><h3>"+s.name+"</h3>"
- +"<div class='muted'>"+ls.length+" درس</div><div class='bar'><i style='width:"+(ls.length?d/ls.length*100:0)+"%'></i></div></div>"}).join("")+"</div>"
- +"<h2>دروس جديدة</h2>"+LESSONS.map(lessonCard).join("")}
-function allLessons(){app.innerHTML="<h2>كل الدروس</h2>"+LESSONS.map(lessonCard).join("")}
+function lessonById(id){return LESSONS.find(function(l){return l.id===id})}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){el.style.display="none"},2600)}
+function isNew(l){if(!l.added||done.includes(l.id))return false;const d=(Date.now()-new Date(l.added+"T00:00:00").getTime())/86400000;return d>=-1&&d<=14}
+function pctOf(ls){return ls.length?Math.round(ls.filter(function(l){return done.includes(l.id)}).length/ls.length*100):0}
+function lessonGlyph(l){
+ let m=l.title.match(/حرف\s+(\S+)/);if(m)return m[1].charAt(0);
+ m=l.title.match(/الفرنسي\s+(\w)/);if(m)return m[1];
+ m=l.title.match(/العدد\s+(\d+)/);if(m)return m[1];
+ if(l.section==="stories")return"ق";
+ return subj(l.subject).ico}
+const ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5 20.5 11"/><path d="M5.5 9.5V20h13V9.5"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>',
+ bars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.2 4.2 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
+ mag:'<svg class="mag" viewBox="0 0 120 120"><circle cx="52" cy="52" r="40" fill="rgba(255,255,255,.12)" stroke="#ffc400" stroke-width="10"/><path d="M82 82 L108 108" stroke="#ffc400" stroke-width="15" stroke-linecap="round"/><path d="M34 54 L47 67 L72 38" fill="none" stroke="#50dc8c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+function nav(on){document.getElementById("nav").innerHTML=[["home","home","الرئيسية"],["lessons","book","الدروس"],["favs","star","المفضلة"],["progress","bars","تقدّمي"]]
+ .map(function(x){return '<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><span class="pill">'+ICONS[x[1]]+x[2]+"</span></button>"}).join("")}
+function lessonCard(l){const nw=isNew(l);
+ return '<div class="lesson" onclick="openLesson(\''+l.id+'\')">'
+ +(l.thumb?'<img class="thumb" src="'+esc(l.thumb)+'" alt="">':'<div class="ltile">'+esc(lessonGlyph(l))+"</div>")
+ +'<div class="mid"><h3 class="'+(nw?"new":"")+'">'+esc(l.title)+"</h3>"
+ +'<span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>"
+ +(nw?'<span class="badge new">درس جديد</span>':"")
+ +(done.includes(l.id)?'<span class="badge done">أُكمل ✓</span>':"")
+ +(l.dur?'<div class="dur">المدة '+esc(l.dur)+"</div>":"")
+ +'</div><button class="starbtn" aria-label="المفضلة" onclick="event.stopPropagation();toggleFavCard(\''+l.id+'\',this)">'+(favs.includes(l.id)?"★":"☆")+"</button></div>"}
+function supportCard(){
+ let title="خطة الدعم الذكية",text="اكتشف أين يتعثر طفلك، واحصل على خطة تدريب من 7 أيام لكل مادة",btn="ابدأ التشخيص",act="go('support')";
+ const st=supportState;
+ if(st&&st.plan&&st.plan.length){
+  const day=planDay(st);
+  if(day>=7){title="حان وقت إعادة التشخيص";text="مرّت 7 أيام على خطة "+esc(subj(st.subject).name)+"، أعد التشخيص لقياس التحسن";btn="أعد التشخيص الآن";act="startDiag('"+st.subject+"','retest')"}
+  else{const l=lessonById(st.plan[day-1]);title="خطة اليوم: اليوم "+day+" من 7";
+   text=l?("درس اليوم: "+esc(l.title)):"تابع خطة التدريب اليومية";btn="ابدأ درس اليوم";act="go('plan')"}
+ }
+ return '<div class="support"><div class="row"><div class="txt"><span class="pill">5 دقائق فقط</span><h3>'+title+"</h3><p>"+text+"</p></div>"
+ +ICONS.mag+'</div><button class="btn btn-orange" onclick="'+act+'">'+btn+"</button></div>"}
+function home(){const lastL=lessonById(last);
+ app.innerHTML='<h2 class="sec">اختر المادة</h2><div class="subjects">'
+ +SUBJECTS.map(function(s){const ls=lessonsOf(s.id),nw=ls.filter(isNew).length;
+  return '<div class="subject" onclick="go(\'subject\',\''+s.id+'\')">'+(nw?'<span class="newbadge">جديد</span>':"")
+  +'<div class="tile" style="background:'+s.tint+";color:"+s.color+'">'+s.ico+"</div><h3>"+s.name+"</h3>"
+  +'<div class="bar"><i style="width:'+pctOf(ls)+"%;background:"+s.color+'"></i></div></div>'}).join("")+"</div>"
+ +supportCard()
+ +(lastL?'<h2 class="sec">أكمل من حيث توقفت</h2>'+lessonCard(lastL):"")}
+function allLessons(){app.innerHTML='<h2 class="sec">كل الدروس</h2>'+LESSONS.map(lessonCard).join("")}
 function subjectView(id){const s=subj(id);
- app.innerHTML="<button class='back' onclick=\"go('home')\">‹ رجوع</button><h2>"+s.ico+" "+s.name+"</h2><div class='grid'>"
- +s.sections.map(function(pair){const sid=pair[0],name=pair[1],ls=lessonsOf(id,sid),d=ls.filter(function(l){return done.includes(l.id)}).length;
- return "<div class='card subject' onclick=\"openSection('"+id+"','"+sid+"')\"><h3>"+name+"</h3>"
- +(ls.length?"<div class='muted'>"+ls.length+" درس</div><div class='bar'><i style='width:"+(d/ls.length*100)+"%'></i></div>"
- :"<span class='badge soon'>قريباً</span>")+"</div>"}).join("")+"</div>"}
-function openSection(s,sec){const ls=lessonsOf(s,sec);
- if(!ls.length){track("coming_soon_tap",{subject:s,section:sec,id:""});toast("هذا القسم قيد التحضير، ترقبوا دروسه قريباً 🌱");return}
- go("section",[s,sec])}
-function sectionView(s,sec){app.innerHTML="<button class='back' onclick=\"go('subject','"+s+"')\">‹ "+subj(s).name+"</button>"
- +"<h2>"+secName(s,sec)+"</h2>"+lessonsOf(s,sec).map(lessonCard).join("")}
-function openLesson(id){const l=LESSONS.find(function(x){return x.id===id});last=id;store.set("last",id);track("lesson_open",l);go("lesson",id)}
-function lessonView(id){const l=LESSONS.find(function(x){return x.id===id}),isFav=favs.includes(id),isDone=done.includes(id);
- app.innerHTML="<button class='back' onclick=\"go('section',['"+l.subject+"','"+l.section+"'])\">‹ "+secName(l.subject,l.section)+"</button>"
- +"<div class='row' style='margin-bottom:14px'><button class='act' id='doneBtn' onclick=\"completeLesson('"+id+"')\">"+(isDone?"أُكمل الدرس ✓":"أكملت الدرس ✓")+"</button>"
- +"<button class='act soft' id='favBtn' onclick=\"toggleFav('"+id+"')\">"+(isFav?"⭐ في المفضلة":"☆ أضف للمفضلة")+"</button></div>"
- +"<iframe class='player' id='ytplayer' src='https://www.youtube-nocookie.com/embed/"+l.yt+"?rel=0&playsinline=1&enablejsapi=1' title='"+l.title+"'"
- +" allow='accelerometer;autoplay;encrypted-media;picture-in-picture' allowfullscreen referrerpolicy='strict-origin-when-cross-origin'></iframe>"
- +"<h2>"+l.title+"</h2><p class='muted'>"+subj(l.subject).name+" • "+secName(l.subject,l.section)+"</p>"
- +(l.quiz?"<div class='card' style='margin-top:18px'><h3>سؤال سريع 🌟</h3><p>"+l.quiz.q+"</p>"
- +"<div class='choices'>"+l.quiz.choices.map(function(c){return "<button class='choice' onclick=\"answer(this,'"+id+"','"+c+"')\">"+c+"</button>"}).join("")+"</div>"
- +"<p id='qmsg'></p></div>"
- :"<div class='card' style='margin-top:18px'><h3>ردّد مع الفيديو 🗣</h3><p>استمع إلى الكلمات وردّدها بصوت عالٍ، ثم أعد المشاهدة مرة أخرى.</p></div>")}
-function markComplete(id){const l=LESSONS.find(function(x){return x.id===id});
- if(done.includes(id))return false;done.push(id);store.set("done",done);track("lesson_complete",l);
- const b=document.getElementById("doneBtn");if(b)b.textContent="أُكمل الدرس ✓";return true}
-function completeLesson(id){if(markComplete(id))toast("أحسنت! أكملت الدرس 🎉");else toast("هذا الدرس مكتمل من قبل ✓")}
-function toggleFav(id){const l=LESSONS.find(function(x){return x.id===id});
- if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}else{favs.push(id);track("favorite_add",l)}
- store.set("favs",favs);const b=document.getElementById("favBtn");
- if(b)b.textContent=favs.includes(id)?"⭐ في المفضلة":"☆ أضف للمفضلة";
- toast(favs.includes(id)?"أُضيف إلى المفضلة ⭐":"حُذف من المفضلة")}
-function toggleFavCard(id,btn){const l=LESSONS.find(function(x){return x.id===id});
+ app.innerHTML='<button class="back" onclick="go(\'home\')">‹ رجوع</button><h2 class="sec">'+s.name+"</h2>"
+ +s.sections.map(function(p){const info=secInfo(id,p[0]),ls=lessonsOf(id,p[0]);
+  return '<div class="seccard" onclick="openSection(\''+id+"','"+p[0]+'\')">'
+  +'<div class="tile" style="background:'+info.tint+";color:"+info.color+'">'+info.ico+"</div>"
+  +'<div class="mid"><h3>'+info.name+"</h3>"
+  +(ls.length?'<div class="cnt">'+ls.length+' درساً مرتباً</div><div class="bar"><i style="width:'+pctOf(ls)+'%"></i></div>'
+             :'<div class="cnt">دروس قيد التحضير</div><span class="soonbadge">قريباً</span>')
+  +'</div><div class="chev">'+ICONS.chev+"</div></div>"}).join("")}
+function openSection(s,sec){if(!lessonsOf(s,sec).length){track("coming_soon_tap",{subject:s,section:sec,id:""});
+  toast("هذا القسم قيد التحضير، ترقبوا دروسه قريباً");return}go("section",[s,sec])}
+function sectionView(s,sec){app.innerHTML='<button class="back" onclick="go(\'subject\',\''+s+'\')">‹ '+subj(s).name+"</button>"
+ +'<h2 class="sec">'+secName(s,sec)+"</h2>"+lessonsOf(s,sec).map(lessonCard).join("")}
+function openLesson(id){last=id;store.set("last",id);track("lesson_open",lessonById(id));go("lesson",id)}
+function nextLesson(l){const ls=lessonsOf(l.subject,l.section),i=ls.findIndex(function(x){return x.id===l.id});
+ return i>=0&&i<ls.length-1?ls[i+1]:null}
+function lessonView(id){const l=lessonById(id);if(!l){go("home");return}
+ const isFav=favs.includes(id),isDone=done.includes(id),nx=nextLesson(l);
+ const glyph=lessonGlyph(l);
+ app.innerHTML='<button class="back" onclick="go(\'section\',[\''+l.subject+"','"+l.section+'\'])">‹ '+secName(l.subject,l.section)+"</button>"
+ +'<div class="playcard" id="playcard"><span class="dot" style="top:52px;inset-inline-start:34px"></span>'
+ +'<span class="dot" style="top:96px;inset-inline-end:40px;width:6px;height:6px"></span>'
+ +'<span class="dot" style="bottom:110px;inset-inline-start:52px;width:6px;height:6px"></span>'
+ +'<div class="big">'+esc(glyph)+'</div><div class="sub">'+esc(l.title.replace(/^حرف\s+\S+\s*/,"")||l.title)+"</div>"
+ +'<div class="prow"><button class="playbtn" onclick="playLesson(\''+id+'\')">'+ICONS.play+"تشغيل الدرس</button></div></div>"
+ +'<h2 class="title">'+esc(l.title)+'</h2><span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>"
+ +(isNew(l)?'<span class="badge new">درس جديد</span>':"")+(isDone?'<span class="badge done">أُكمل ✓</span>':"")
+ +'<div class="btnrow" style="margin-top:16px"><button class="btn btn-orange" id="doneBtn" onclick="completeLesson(\''+id+'\')">'+(isDone?"أُكمل الدرس ✓":"أكملت الدرس")+"</button>"
+ +'<button class="btn btn-soft" id="favBtn" onclick="toggleFav(\''+id+'\')">'+(isFav?"★ في المفضلة":"☆ المفضلة")+"</button></div>"
+ +(l.quiz?'<div class="card" style="margin-top:18px"><h3 style="margin:0">سؤال سريع</h3><p style="font-weight:700">'+esc(l.quiz.q)+"</p>"
+  +'<div class="choices">'+l.quiz.choices.map(function(c){return '<button class="choice" onclick="answer(this,\''+id+"','"+esc(c)+"')\">"+esc(c)+"</button>"}).join("")+"</div>"
+  +'<p id="qmsg" style="font-weight:800"></p></div>'
+  :'<div class="card" style="margin-top:18px"><h3 style="margin:0 0 6px">ردّد مع الفيديو</h3><p class="muted" style="margin:0;font-weight:600">استمع وردّد بصوت عالٍ، ثم أعد المشاهدة مرة أخرى.</p></div>')
+ +(nx?'<button class="nextbar" onclick="openLesson(\''+nx.id+'\')"><span>الدرس التالي: '+esc(nx.title)+"</span>"+ICONS.chev+"</button>":"")}
+function playLesson(id){const l=lessonById(id),card=document.getElementById("playcard");if(!card)return;
+ card.outerHTML='<iframe class="player" id="ytplayer" src="https://www.youtube-nocookie.com/embed/'+l.yt
+ +'?rel=0&playsinline=1&enablejsapi=1&autoplay=1" title="'+esc(l.title)+'" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ setupPlayer(id)}
+function markComplete(id){if(done.includes(id))return false;done.push(id);store.set("done",done);
+ track("lesson_complete",lessonById(id));const b=document.getElementById("doneBtn");if(b)b.textContent="أُكمل الدرس ✓";return true}
+function completeLesson(id){toast(markComplete(id)?"أحسنت! أكملت الدرس":"هذا الدرس مكتمل من قبل ✓")}
+function toggleFav(id){const l=lessonById(id);
  if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}
  else{favs.push(id);track("favorite_add",l)}
- store.set("favs",favs);btn.textContent=favs.includes(id)?"⭐":"☆";
- toast(favs.includes(id)?"أُضيف إلى المفضلة ⭐":"حُذف من المفضلة")}
-function answer(btn,id,c){const l=LESSONS.find(function(x){return x.id===id}),ok=c===l.quiz.answer;
+ store.set("favs",favs);const b=document.getElementById("favBtn");
+ if(b)b.textContent=favs.includes(id)?"★ في المفضلة":"☆ المفضلة";
+ toast(favs.includes(id)?"أُضيف إلى المفضلة ★":"حُذف من المفضلة")}
+function toggleFavCard(id,btn){const l=lessonById(id);
+ if(favs.includes(id)){favs=favs.filter(function(x){return x!==id});track("favorite_remove",l)}
+ else{favs.push(id);track("favorite_add",l)}
+ store.set("favs",favs);btn.textContent=favs.includes(id)?"★":"☆";
+ toast(favs.includes(id)?"أُضيف إلى المفضلة ★":"حُذف من المفضلة")}
+function answer(btn,id,c){const l=lessonById(id),ok=c===l.quiz.answer;
  btn.className="choice "+(ok?"ok":"no");track(ok?"quiz_correct":"quiz_wrong",l);
  if(ok&&!stars.includes(id)){stars.push(id);store.set("stars",stars)}
- document.getElementById("qmsg").textContent=ok?"إجابة صحيحة! ربحت نجمة ⭐":"حاول مرة أخرى، أنت قريب 💪"}
+ document.getElementById("qmsg").textContent=ok?"إجابة صحيحة! ربحت نجمة ★":"حاول مرة أخرى، أنت قريب"}
 function favView(){const ls=LESSONS.filter(function(l){return favs.includes(l.id)});
- app.innerHTML="<h2>⭐ المفضلة</h2>"+(ls.length?ls.map(lessonCard).join(""):"<div class='card empty'>لا دروس محفوظة بعد.<br>اضغط ☆ داخل أي درس لحفظه هنا.</div>")}
-function progress(){app.innerHTML="<h2>🌱 تقدّمي</h2>"
- +"<div class='card'><h3>⭐ "+stars.length+" نجمة</h3><p class='muted'>أكملت "+done.length+" من "+LESSONS.length+" دروس</p>"
- +"<div class='bar'><i style='width:"+(LESSONS.length?done.length/LESSONS.length*100:0)+"%'></i></div></div>"
+ app.innerHTML='<h2 class="sec">المفضلة</h2>'+(ls.length?ls.map(lessonCard).join("")
+ :'<div class="card empty">لا دروس محفوظة بعد.<br>اضغط ☆ داخل أي درس لحفظه هنا.</div>')}
+function progress(){let sup="";
+ if(supportState&&supportState.plan&&supportState.plan.length){const day=planDay(supportState);
+  sup='<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">خطة الدعم الذكية</h3><p class="muted" style="margin:0 0 12px;font-weight:700">'
+  +(day>=7?"حان وقت إعادة التشخيص في "+subj(supportState.subject).name:"اليوم "+day+" من 7 في خطة "+subj(supportState.subject).name)
+  +'</p><button class="btn btn-orange" onclick="go(\'plan\')">عرض الخطة</button></div>'}
+ app.innerHTML='<h2 class="sec">تقدّمي</h2>'
+ +'<div class="card"><h3 style="margin:0 0 6px">★ '+stars.length+' نجمة</h3><p class="muted" style="font-weight:700">أكملت '+done.length+" من "+LESSONS.length+' دروس</p>'
+ +'<div class="bar"><i style="width:'+pctOf(LESSONS)+'%"></i></div></div>'+sup
  +SUBJECTS.map(function(s){const ls=lessonsOf(s.id),d=ls.filter(function(l){return done.includes(l.id)}).length;
- return "<div class='card' style='margin-top:12px'><h3>"+s.ico+" "+s.name+"</h3><p class='muted'>"+d+" من "+ls.length+" دروس مكتملة</p>"
- +"<div class='bar'><i style='width:"+(ls.length?d/ls.length*100:0)+"%'></i></div></div>"}).join("")}
-function settings(){app.innerHTML="<button class='back' onclick=\"go('home')\">‹ رجوع</button><h2>⚙ الإعدادات والخصوصية</h2>"
- +"<div class='card'><div style='display:flex;justify-content:space-between;align-items:center;gap:14px'>"
- +"<div><h3 style='margin:0 0 6px'>المساهمة في تحسين التطبيق</h3>"
- +"<div class='muted'>إحصائيات عامة عن استعمال الدروس فقط.</div></div>"
- +"<label class='switch'><input type='checkbox' "+(statsOn?"checked":"")+" onchange='setStats(this.checked)'><i></i></label></div>"
- +"<p>نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>"
- +"<p class='muted'>لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. "
- +"إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>"
- +"<div class='card' style='margin-top:14px'><h3>براعم التعلّم</h3><p class='muted'>الأول ابتدائي • نسخة تجريبية للآيفون • الإصدار 3</p></div>"}
+  return '<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">'+s.name+'</h3><p class="muted" style="font-weight:700">'+d+" من "+ls.length+' دروس مكتملة</p>'
+  +'<div class="bar"><i style="width:'+pctOf(ls)+"%;background:"+s.color+'"></i></div></div>'}).join("")}
+function settings(){app.innerHTML='<button class="back" onclick="go(\'home\')">‹ رجوع</button><h2 class="sec">الإعدادات والخصوصية</h2>'
+ +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px">'
+ +'<div><h3 style="margin:0 0 6px">المساهمة في تحسين التطبيق</h3><div class="muted" style="font-weight:600">إحصائيات عامة عن استعمال الدروس فقط.</div></div>'
+ +'<label class="switch"><input type="checkbox" '+(statsOn?"checked":"")+' onchange="setStats(this.checked)"><i></i></label></div>'
+ +'<p style="font-weight:700">نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>'
+ +'<p class="muted" style="font-weight:600">لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>'
+ +'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">براعم التعلّم</h3><p class="muted" style="margin:0;font-weight:600">الأول ابتدائي - الإصدار 4</p></div>'}
 function setStats(on){statsOn=on;store.set("stats",on);if(!on){queue=[];store.set("queue",[])}else flush();
  toast(on?"تم تفعيل المساهمة في تحسين التطبيق":"تم إيقاف الإحصائيات")}
 function search(q){q=q.trim();if(!q){go("home");return}
- const ls=LESSONS.filter(function(l){return (l.title+" "+l.keys+" "+subj(l.subject).name).includes(q)});
- nav("lessons");app.innerHTML="<h2>نتائج البحث</h2>"+(ls.length?ls.map(lessonCard).join(""):"<div class='card empty'>لا دروس مطابقة بعد 🌱</div>");
+ const ls=LESSONS.filter(function(l){return (l.title+" "+(l.keys||"")+" "+subj(l.subject).name).includes(q)});
+ curView={name:"search",arg:q};nav("lessons");
+ app.innerHTML='<h2 class="sec">نتائج البحث</h2>'+(ls.length?ls.map(lessonCard).join("")
+ :'<div class="card empty">لا دروس مطابقة بعد</div>');
  if(!ls.length)track("search_no_result",null)}
+/* ===== وحدة خطة الدعم (شبه مستقلة: بياناتها في support.json) ===== */
+function supportCfg(subject){return SUPPORT&&SUPPORT.subjects?SUPPORT.subjects[subject]:null}
+function planLessonsExisting(cfg){return (cfg.planLessons||[]).filter(function(id){return !!lessonById(id)})}
+function supportEnabled(subject){const cfg=supportCfg(subject);if(!cfg||!cfg.enabled)return false;
+ return planLessonsExisting(cfg).length>=4&&(cfg.questions||[]).length>=5}
+function planDay(st){if(!st||!st.startedAt)return 1;
+ const start=new Date(st.startedAt+"T00:00:00"),now=new Date();now.setHours(0,0,0,0);
+ return Math.max(1,Math.floor((now-start)/86400000)+1)}
+function supportHome(){
+ app.innerHTML='<button class="back" onclick="go(\'home\')">‹ رجوع</button>'
+ +'<h2 class="sec">خطة الدعم الذكية</h2><p class="muted" style="font-weight:700;margin-top:0">ماذا نفحص اليوم؟ التشخيص قصير، نحو 5 دقائق فقط.</p>'
+ +SUBJECTS.map(function(s){const cfg=supportCfg(s.id),on=supportEnabled(s.id);
+  return '<div class="seccard" '+(on?'onclick="startDiag(\''+s.id+'\',\'initial\')"':"")+'>'
+  +'<div class="tile" style="background:'+s.tint+";color:"+s.color+'">'+s.ico+"</div>"
+  +'<div class="mid"><h3>'+s.name+'</h3><div class="cnt">'+esc(cfg?cfg.skillDesc:"")+"</div>"
+  +(on?"":'<span class="soonbadge">قريباً</span>')
+  +'</div>'+(on?'<div class="chev">'+ICONS.chev+"</div>":"")+"</div>"}).join("")
+ +'<div class="parent"><h3>رسالة إلى الولي</h3><p>اجلس بجانب طفلك ودعه يجيب وحده، دون مساعدة، حتى نعرف بدقة أين يحتاج التدريب. لا تصحيح أثناء الأسئلة، تشجيع فقط.</p></div>'
+ +(supportState&&supportState.plan&&supportState.plan.length
+   ?'<button class="btn btn-soft" style="margin-top:18px" onclick="go(\'plan\')">عرض خطتي الحالية</button>':"")}
+let diag=null;
+function startDiag(subject,mode){if(!supportEnabled(subject)){toast("هذا التشخيص قيد التحضير، ترقبوه قريباً");return}
+ diag={subject:subject,mode:mode||"initial",idx:0,answers:[]};go("diag")}
+function speak(text){try{if(!window.speechSynthesis)return false;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=0.75;
+ const v=speechSynthesis.getVoices().find(function(x){return x.lang&&x.lang.indexOf("ar")===0});
+ if(v)u.voice=v;speechSynthesis.speak(u);return true}catch(e){return false}}
+function diagView(){if(!diag){go("support");return}
+ const cfg=supportCfg(diag.subject),q=cfg.questions[diag.idx],total=cfg.questions.length;
+ app.innerHTML='<button class="back" onclick="go(\'support\')">‹ خروج</button>'
+ +'<h2 class="sec">خطة الدعم الذكية</h2>'
+ +'<div class="dots">'+cfg.questions.map(function(_,i){return '<i class="'+(i<=diag.idx?"on":"")+'"></i>'}).join("")+"</div>"
+ +'<div class="muted" style="font-weight:800">السؤال '+(diag.idx+1)+" من "+total+"</div>"
+ +'<div class="qcard"><p class="prompt">'+esc(q.prompt)+"</p>"
+ +'<button class="listen" aria-label="استمع" onclick="speak(\''+esc(q.say)+'\')">'+ICONS.sound+"</button>"
+ +'<div class="sayhint">لولي: الصوت المطلوب «'+esc(q.say)+'» - اقرأه لطفلك إن لم يعمل الصوت</div></div>'
+ +'<div class="bigchoices">'+q.choices.map(function(c){
+   return '<button class="bigchoice" onclick="diagAnswer(this,\''+esc(c)+'\')">'+esc(c)+"</button>"}).join("")+"</div>"
+ +'<div class="encourage" id="enc"></div>';
+ speak(q.say)}
+function diagAnswer(btn,choice){if(!diag||diag.lock)return;diag.lock=true;
+ const cfg=supportCfg(diag.subject),q=cfg.questions[diag.idx];
+ diag.answers.push({skill:q.skill,ok:choice===q.answer});
+ btn.style.borderColor="var(--orange)";btn.style.background="#fff7e8";
+ document.getElementById("enc").textContent="أحسنت، تابع";
+ setTimeout(function(){diag.lock=false;diag.idx++;
+  if(diag.idx>=cfg.questions.length)finishDiag();else diagView()},750)}
+function scoreDiag(cfg,answers){const by={};
+ answers.forEach(function(a){by[a.skill]=by[a.skill]||{ok:0,total:0};by[a.skill].total++;if(a.ok)by[a.skill].ok++});
+ const ok=answers.filter(function(a){return a.ok}).length;
+ return{by:by,ok:ok,total:answers.length,pct:answers.length?Math.round(ok/answers.length*100):0}}
+function finishDiag(){const cfg=supportCfg(diag.subject),score=scoreDiag(cfg,diag.answers);
+ diag.score=score;go("result")}
+function resultView(){if(!diag||!diag.score){go("support");return}
+ const cfg=supportCfg(diag.subject),score=diag.score,labels=cfg.skillLabels||{};
+ const skills=Object.keys(score.by).map(function(k){const s=score.by[k];
+  return{key:k,label:labels[k]||k,pct:s.total?Math.round(s.ok/s.total*100):0}});
+ const mastered=skills.filter(function(s){return s.pct>=75});
+ const weak=skills.filter(function(s){return s.pct<75}).sort(function(a,b){return a.pct-b.pct});
+ let html='<h2 class="sec">نتيجة طفلك</h2>';
+ if(mastered.length)html+='<div class="result good"><h3>يتقن</h3>'
+  +mastered.map(function(s){return "<p>"+esc(s.label)+'</p><div class="bar"><i style="width:'+s.pct+'%"></i></div>'}).join("")+"</div>";
+ else html+='<div class="result good"><h3>يتقن</h3><p>الاستماع والمحاولة بثقة</p><div class="bar"><i style="width:'+Math.max(score.pct,20)+'%"></i></div></div>';
+ if(weak.length)html+='<div class="result train"><h3>يحتاج تدريباً على</h3>'
+  +weak.map(function(s){return "<p>"+esc(s.label)+'</p><div class="bar"><i style="width:'+Math.max(s.pct,8)+'%"></i></div>'}).join("")
+  +'<p class="muted" style="margin-top:12px">هذا طبيعي في هذه المرحلة، وخطة قصيرة ستساعده خطوة بخطوة.</p></div>';
+ else html+='<div class="result train"><h3>أحسنت!</h3><p>طفلك يتقن هذه المهارة، والخطة ستثبّت تعلمه أكثر.</p></div>';
+ if(diag.mode==="retest"&&supportState&&supportState.baseline)
+  html+='<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 6px">مقارنة مع التشخيص الأول</h3>'
+  +'<p class="muted" style="margin:0;font-weight:700">الأول: '+supportState.baseline.pct+"٪ - الآن: "+score.pct+"٪</p></div>";
+ html+='<button class="btn btn-orange" onclick="makePlan()">اعرض خطة 7 أيام</button>'
+ +'<button class="btn btn-soft" style="margin-top:12px" onclick="go(\'home\')">العودة إلى الرئيسية</button>';
+ app.innerHTML=html}
+function makePlan(){const cfg=supportCfg(diag.subject);
+ let ids=planLessonsExisting(cfg);
+ const fresh=ids.filter(function(id){return !done.includes(id)}),old=ids.filter(function(id){return done.includes(id)});
+ ids=fresh.concat(old).slice(0,6);
+ const today=new Date(),iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+ supportState={subject:diag.subject,startedAt:iso,plan:ids,baseline:diag.score};
+ store.set("support",supportState);diag=null;go("plan")}
+function planView(){const st=supportState;
+ if(!st||!st.plan||!st.plan.length){go("support");return}
+ const day=Math.min(planDay(st),7),cfg=supportCfg(st.subject);
+ let html='<button class="back" onclick="go(\'home\')">‹ رجوع</button>'
+ +'<h2 class="sec">خطة 7 أيام - '+subj(st.subject).name+"</h2>"
+ +'<p class="muted" style="font-weight:700;margin-top:0">مهارة التدريب: '+esc(cfg?cfg.skill:"")+" - كل يوم فيديو وتمرين وسؤال تحقق.</p>";
+ for(let i=1;i<=6;i++){const l=lessonById(st.plan[i-1]),isToday=day===i,isDone=l&&done.includes(l.id);
+  html+='<div class="day'+(isToday?" today":"")+'"><div class="mid"><h3>اليوم '+i+"</h3><p>"
+  +(l?esc(l.title):"درس قيد التحضير")+" - فيديو وتمرين وسؤال تحقق</p></div>"
+  +(isDone?'<span class="daydone">✓</span>':"")+(isToday?'<span class="todaybadge">اليوم</span>':"")+"</div>"}
+ html+='<div class="day'+(day===7?" today":"")+'"><div class="mid"><h3>اليوم 7</h3><p>إعادة التشخيص وقياس التحسن</p></div>'
+ +(day===7?'<span class="todaybadge">اليوم</span>':"")+"</div>";
+ if(day<7){const l=lessonById(st.plan[day-1]);
+  html+='<button class="btn btn-orange" style="margin-top:8px" onclick="openLesson(\''+(l?l.id:"")+'\')">ابدأ اليوم '+day+"</button>"}
+ else html+='<button class="btn btn-orange" style="margin-top:8px" onclick="startDiag(\''+st.subject+'\',\'retest\')">ابدأ إعادة التشخيص</button>';
+ html+='<button class="btn btn-soft" style="margin-top:12px" onclick="clearPlan()">إنهاء هذه الخطة</button>';
+ app.innerHTML=html}
+function clearPlan(){supportState=null;store.set("support",null);toast("أُنهيت الخطة");go("home")}
+/* ===== مشغل يوتيوب والإكمال التلقائي ===== */
 let currentLesson=null,ytPlayer=null,ytTimer=null;
 function setupPlayer(id){currentLesson=id;clearInterval(ytTimer);
- function make(){if(!window.YT||!YT.Player)return;
+ function make(){if(!window.YT||!YT.Player||!document.getElementById("ytplayer"))return;
   ytPlayer=new YT.Player("ytplayer",{events:{onStateChange:function(e){
-   if(e.data===YT.PlayerState.ENDED&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس 🎉")}}});
+   if(e.data===YT.PlayerState.ENDED&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس")}}});
   ytTimer=setInterval(function(){try{const d=ytPlayer.getDuration(),t=ytPlayer.getCurrentTime();
-   if(d>0&&t/d>=0.9&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس 🎉")}catch(err){}},3000)}
+   if(d>0&&t/d>=0.9&&markComplete(currentLesson))toast("أحسنت! أكملت الدرس")}catch(err){}},3000)}
  if(window.YT&&YT.Player)make();
  else{const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";
   window.onYouTubeIframeAPIReady=make;document.head.appendChild(tag)}}
-const _lessonView=lessonView;lessonView=function(id){_lessonView(id);setupPlayer(id)};
-go("home");track("app_open",null);
-// فهرس الدروس الخارجي: إضافة درس جديد تتم بتحديث lessons.json فقط، دون تحديث التطبيق
+/* ===== التوجيه ===== */
+function go(view,arg){curView={name:view,arg:arg};window.scrollTo(0,0);
+ const navMap={home:"home",lessons:"lessons",favs:"favs",progress:"progress",subject:"lessons",section:"lessons",lesson:"lessons",settings:"home",support:"home",diag:"home",result:"home",plan:"home"};
+ nav(navMap[view]||"home");
+ if(view==="home")home();else if(view==="lessons")allLessons();else if(view==="favs")favView();
+ else if(view==="progress")progress();else if(view==="settings")settings();
+ else if(view==="subject")subjectView(arg);else if(view==="section")sectionView(arg[0],arg[1]);
+ else if(view==="lesson")lessonView(arg);else if(view==="support")supportHome();
+ else if(view==="diag")diagView();else if(view==="result")resultView();else if(view==="plan")planView()}
+function routeFromHash(){const h=location.hash.replace(/^#/,"").split("/").filter(Boolean);
+ if(!h.length)return false;
+ if(h[0]==="subject"&&subj(h[1]))go("subject",h[1]);
+ else if(h[0]==="section"&&subj(h[1]))go("section",[h[1],h[2]]);
+ else if(h[0]==="lesson"&&lessonById(decodeURIComponent(h[1]||"")))go("lesson",decodeURIComponent(h[1]));
+ else if(h[0]==="support"&&h[1]&&subj(h[1]))startDiag(h[1],"initial");
+ else if(["home","lessons","favs","progress","settings","support","plan"].includes(h[0]))go(h[0]);
+ else return false;
+ return true}
+if(!routeFromHash())go("home");
+track("app_open",null);
+/* فهارس خارجية: تحديث الدروس والتشخيص دون تحديث التطبيق */
 fetch("lessons.json?v="+Date.now()).then(function(r){return r.json()}).then(function(j){
- if(j&&Array.isArray(j.lessons)&&j.lessons.length){LESSONS=j.lessons;go("home")}}).catch(function(){});
+ if(j&&Array.isArray(j.lessons)&&j.lessons.length){LESSONS=j.lessons;
+  if(["home","subject","section","lessons","favs","progress","support"].includes(curView.name))go(curView.name,curView.arg)}
+}).catch(function(){});
+fetch("support.json?v="+Date.now()).then(function(r){return r.json()}).then(function(j){
+ if(j&&j.subjects){SUPPORT=j;
+  if(["home","support"].includes(curView.name))go(curView.name,curView.arg)}
+}).catch(function(){});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
