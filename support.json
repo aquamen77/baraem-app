@@ -30,7 +30,8 @@
       "ن"
      ],
      "answer": "ب",
-     "skill": "letters"
+     "skill": "letters",
+     "audio": "audio/ar-1.mp3"
     },
     {
      "id": "ar-2",
@@ -42,7 +43,8 @@
       "ص"
      ],
      "answer": "ش",
-     "skill": "letters"
+     "skill": "letters",
+     "audio": "audio/ar-2.mp3"
     },
     {
      "id": "ar-3",
@@ -54,7 +56,8 @@
       "ل"
      ],
      "answer": "م",
-     "skill": "letters"
+     "skill": "letters",
+     "audio": "audio/ar-3.mp3"
     },
     {
      "id": "ar-4",
@@ -66,7 +69,8 @@
       "ص"
      ],
      "answer": "ص",
-     "skill": "letters"
+     "skill": "letters",
+     "audio": "audio/ar-4.mp3"
     },
     {
      "id": "ar-5",
@@ -78,7 +82,8 @@
       "بُرج"
      ],
      "answer": "بَطَّة",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-5.mp3"
     },
     {
      "id": "ar-6",
@@ -90,7 +95,8 @@
       "مُعَلِّم"
      ],
      "answer": "مِفتاح",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-6.mp3"
     },
     {
      "id": "ar-7",
@@ -102,7 +108,8 @@
       "تُفّاح"
      ],
      "answer": "تُفّاح",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-7.mp3"
     },
     {
      "id": "ar-8",
@@ -114,7 +121,8 @@
       "شُ"
      ],
      "answer": "شَ",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-8.mp3"
     },
     {
      "id": "ar-9",
@@ -126,7 +134,8 @@
       "مُ"
      ],
      "answer": "مِ",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-9.mp3"
     },
     {
      "id": "ar-10",
@@ -138,7 +147,8 @@
       "صُندوق"
      ],
      "answer": "صُندوق",
-     "skill": "vowels"
+     "skill": "vowels",
+     "audio": "audio/ar-10.mp3"
     }
    ]
   },
