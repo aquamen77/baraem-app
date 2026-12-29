@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--navy:#0a2678;--blue:#005cc8;--orange:#f57c00;--yellow:#ffc400;--ink:#1c2648;--mut:#707c96;--border:#e4ebf8;--bg:#fafbff;--green:#18a957;--cream:#fff3d9}
+:root{--navy:#0a2678;--blue:#005cc8;--orange:#f57c00;--yellow:#ffc400;--ink:#1c2648;--mut:#5c6882;--border:#e4ebf8;--bg:#fafbff;--green:#18a957;--cream:#fff3d9}
 body{margin:0;font-family:"Cairo",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 button{font-family:inherit;cursor:pointer}
 header{position:relative;background:linear-gradient(180deg,#0a2678,#005cc8);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 52px;overflow:hidden}
@@ -66,8 +66,27 @@ h2.sec:before{content:"";width:6px;height:28px;border-radius:3px;background:var(
 .chev svg{width:22px;height:22px}
 .soonbadge{display:inline-block;background:#fff1d6;color:#9a6200;font-weight:900;border-radius:99px;padding:3px 16px;font-size:15px}
 .lesson{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,50,110,.07);cursor:pointer}
-.lesson .thumb{width:74px;height:94px;flex:none;border-radius:18px;object-fit:cover}
-.lesson .ltile{width:74px;height:94px;flex:none;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:40px;font-weight:900;background:linear-gradient(170deg,#0a2678,#005cc8)}
+.lesson .ltile{position:relative;overflow:hidden;width:74px;height:94px;flex:none;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:40px;font-weight:900;background:linear-gradient(170deg,#0a2678,#005cc8)}
+.lesson .ltile img{position:absolute;max-width:none}
+.lesson .ltile img.own{inset:0;width:100%;height:100%;object-fit:cover}
+/* صورة يوتيوب 4:3 والفيديو عمودي في وسطها: نكبّرها حتى يملأ الجزء العمودي البطاقة */
+.lesson .ltile img.yt{width:176px;height:132px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.grp{display:flex;align-items:baseline;gap:10px;margin:22px 4px 12px;font-size:19px;font-weight:900;color:var(--navy)}
+.grp .cnt{font-size:14px;font-weight:700;color:var(--mut)}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:#e8f0ff;color:var(--navy);border-radius:18px;padding:13px 16px;margin:-4px 0 8px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.morebtn svg{width:18px;height:18px}
+.badge.num{background:#fff0dd;color:#9a4a00}
+.badge.pos{background:#f1f3f8;color:var(--mut)}
+.prevbar{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--border);background:#fff;color:var(--mut);border-radius:20px;padding:13px 18px;margin-top:12px;font:inherit;font-size:16px;font-weight:800;text-align:right;cursor:pointer}
+.prevbar svg{width:18px;height:18px;flex:none;transform:scaleX(-1)}
+.endsec{margin-top:18px;font-weight:800;text-align:center}
+.endsec .morebtn{margin:12px 0 0}
+.resn{margin:-6px 4px 12px;font-weight:700}
+.lesson:focus-visible,.subject:focus-visible,.seccard:focus-visible,.chip:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .lesson .mid{flex:1;min-width:0}
 .lesson h3{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.55}
 .lesson h3.new{color:var(--orange)}
@@ -149,7 +168,7 @@ nav button.on .pill{background:var(--cream);font-weight:900}
   <svg class="wave" viewBox="0 0 100 36" preserveAspectRatio="none"><path d="M0,36 L0,22 Q25,2 50,16 Q75,30 100,10 L100,36 Z" fill="#fafbff"/></svg>
 </header>
 <main id="app"></main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav id="nav"></nav>
 <script>
 const STATS_URL="https://baraem-stats.ahmedtifou.workers.dev/events";
@@ -185,12 +204,34 @@ function lessonById(id){return LESSONS.find(function(l){return l.id===id})}
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){el.style.display="none"},2600)}
 function isNew(l){if(!l.added||done.includes(l.id))return false;const d=(Date.now()-new Date(l.added+"T00:00:00").getTime())/86400000;return d>=-1&&d<=14}
 function pctOf(ls){return ls.length?Math.round(ls.filter(function(l){return done.includes(l.id)}).length/ls.length*100):0}
+/* أسماء الحروف كما تكتب في العناوين ← الحرف نفسه */
+const AR_LETTERS={"الألف":"ا","الباء":"ب","التاء":"ت","الثاء":"ث","الجيم":"ج","الحاء":"ح","الخاء":"خ","الدال":"د","الذال":"ذ","الراء":"ر","الزاي":"ز","السين":"س","الشين":"ش","الصاد":"ص","الضاد":"ض","الطاء":"ط","الظاء":"ظ","العين":"ع","الغين":"غ","الفاء":"ف","القاف":"ق","الكاف":"ك","اللام":"ل","الميم":"م","النون":"ن","الهاء":"ه","الواو":"و","الياء":"ي"};
+function arLetterOf(l){const m=l.title.match(/حرف\s+(ال\S+)/);return m&&AR_LETTERS[m[1]]||""}
+function frLetterOf(l){const m=l.title.match(/(?:الفرنسي|بحرف)\s+([A-Za-z])\b/);return m?m[1].toUpperCase():""}
+/* «… | الرياضيات الوحدة 2 الدرس 7 (شرح)» ← عنوان قصير + رقم الدرس + نوعه */
+function parts(l){if(l._p)return l._p;const t=l.title;let main=t.split(" | ")[0].trim()||t,num="",kind="";
+ const m=t.match(/الدرس\s+(\d+)\s*\(([^)]+)\)/);if(m){num=m[1];kind=/تمارين/.test(m[2])?"تمارين":"شرح"}
+ else{const r=t.match(/مراجعة\s+(\d+)/);if(r)kind="مراجعة "+r[1]}
+ return l._p={main:main,num:num,kind:kind}}
 function lessonGlyph(l){
- let m=l.title.match(/حرف\s+(\S+)/);if(m)return m[1].charAt(0);
- m=l.title.match(/الفرنسي\s+(\w)/);if(m)return m[1];
- m=l.title.match(/العدد\s+(\d+)/);if(m)return m[1];
+ const a=arLetterOf(l);if(a)return a;
+ const f=frLetterOf(l);if(f)return f;
+ const m=l.title.match(/العدد\s+(\d+)/);if(m)return m[1];
+ const p=parts(l);if(p.num)return p.num;
  if(l.section==="stories")return"ق";
  return subj(l.subject).ico}
+/* العنوان مع وسم الكلمات الفرنسية حتى ينطقها قارئ الشاشة بالفرنسية */
+function fmt(t){t=String(t==null?"":t);let out="",last=0;
+ t.replace(/[A-Za-zÀ-ÿ](?:[A-Za-zÀ-ÿ'’ -]*[A-Za-zÀ-ÿ])?/g,function(w,k){out+=esc(t.slice(last,k))+'<bdi lang="fr">'+esc(w)+"</bdi>";last=k+w.length;return w});
+ return out+esc(t.slice(last))}
+/* البحث: توحيد الهمزات والتاء المربوطة والياء، وحذف التشكيل والتطويل، وتصغير الحروف اللاتينية */
+function norm(s){return String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,"")
+ .replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim()}
+function lessonThumb(l){
+ const g='<span class="glyph">'+esc(lessonGlyph(l))+"</span>";
+ if(l.thumb)return '<div class="ltile">'+g+'<img class="own" src="'+esc(l.thumb)+'" alt="" loading="lazy" onerror="this.remove()"></div>';
+ if(!l.yt)return '<div class="ltile">'+g+"</div>";
+ return '<div class="ltile">'+g+'<img class="yt" src="https://i.ytimg.com/vi/'+encodeURIComponent(l.yt)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" onload="if(this.naturalWidth<=120)this.remove()"></div>'}
 const ICONS={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5 20.5 11"/><path d="M5.5 9.5V20h13V9.5"/></svg>',
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.5-2-8-2v14c3.5 0 6.2.4 8 2 1.8-1.6 4.5-2 8-2V4c-3.5 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg>',
@@ -202,16 +243,18 @@ const ICONS={
  mag:'<svg class="mag" viewBox="0 0 120 120"><circle cx="52" cy="52" r="40" fill="rgba(255,255,255,.12)" stroke="#ffc400" stroke-width="10"/><path d="M82 82 L108 108" stroke="#ffc400" stroke-width="15" stroke-linecap="round"/><path d="M34 54 L47 67 L72 38" fill="none" stroke="#50dc8c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 function nav(on){document.getElementById("nav").innerHTML=[["home","home","الرئيسية"],["lessons","book","الدروس"],["favs","star","المفضلة"],["progress","bars","تقدّمي"]]
- .map(function(x){return '<button class="'+(on===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><span class="pill">'+ICONS[x[1]]+x[2]+"</span></button>"}).join("")}
-function lessonCard(l){const nw=isNew(l);
- return '<div class="lesson" onclick="openLesson(\''+l.id+'\')">'
- +(l.thumb?'<img class="thumb" src="'+esc(l.thumb)+'" alt="">':'<div class="ltile">'+esc(lessonGlyph(l))+"</div>")
- +'<div class="mid"><h3 class="'+(nw?"new":"")+'">'+esc(l.title)+"</h3>"
- +'<span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>"
+ .map(function(x){return '<button class="'+(on===x[0]?"on":"")+'"'+(on===x[0]?' aria-current="page"':"")+' onclick="go(\''+x[0]+'\''+(x[0]==="lessons"?",store.get(\'lessonsFilter\',\'all\')":"")+')"><span class="pill">'+ICONS[x[1]]+x[2]+"</span></button>"}).join("")}
+/* inSection: داخل قائمة القسم لا نكرر اسم المادة والقسم */
+function lessonCard(l,inSection){const nw=isNew(l),p=parts(l);
+ return '<div class="lesson" role="button" tabindex="0" onclick="openLesson(\''+l.id+'\')" onkeydown="if(event.key===\'Enter\')openLesson(\''+l.id+'\')">'
+ +lessonThumb(l)
+ +'<div class="mid"><h3 class="'+(nw?"new":"")+'">'+fmt(p.main)+"</h3>"
+ +(p.num?'<span class="badge num">الدرس '+p.num+(p.kind?" · "+p.kind:"")+"</span>":(p.kind?'<span class="badge num">'+esc(p.kind)+"</span>":""))
+ +(inSection?"":'<span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>")
  +(nw?'<span class="badge new">درس جديد</span>':"")
  +(done.includes(l.id)?'<span class="badge done">أُكمل ✓</span>':"")
  +(l.dur?'<div class="dur">المدة '+esc(l.dur)+"</div>":"")
- +'</div><button class="starbtn" aria-label="المفضلة" onclick="event.stopPropagation();toggleFavCard(\''+l.id+'\',this)">'+(favs.includes(l.id)?"★":"☆")+"</button></div>"}
+ +'</div><button class="starbtn" aria-label="المفضلة" onclick="event.stopPropagation();toggleFavCard(\''+l.id+'\',this)" onkeydown="event.stopPropagation()">'+(favs.includes(l.id)?"★":"☆")+"</button></div>"}
 function supportCard(){
  let title="خطة الدعم الذكية",text="اكتشف أين يتعثر طفلك، واحصل على خطة تدريب من 7 أيام لكل مادة",btn="ابدأ التشخيص",act="go('support')";
  const st=supportState;
@@ -226,16 +269,27 @@ function supportCard(){
 function home(){const lastL=lessonById(last);
  app.innerHTML='<h2 class="sec">اختر المادة</h2><div class="subjects">'
  +SUBJECTS.map(function(s){const ls=lessonsOf(s.id),nw=ls.filter(isNew).length;
-  return '<div class="subject" onclick="go(\'subject\',\''+s.id+'\')">'+(nw?'<span class="newbadge">جديد</span>':"")
+  return '<div class="subject" role="button" tabindex="0" onclick="go(\'subject\',\''+s.id+'\')" onkeydown="if(event.key===\'Enter\')this.click()">'+(nw?'<span class="newbadge">جديد</span>':"")
   +'<div class="tile" style="background:'+s.tint+";color:"+s.color+'">'+s.ico+"</div><h3>"+s.name+"</h3>"
   +'<div class="bar"><i style="width:'+pctOf(ls)+"%;background:"+s.color+'"></i></div></div>'}).join("")+"</div>"
  +supportCard()
  +(lastL?'<h2 class="sec">أكمل من حيث توقفت</h2>'+lessonCard(lastL):"")}
-function allLessons(){app.innerHTML='<h2 class="sec">كل الدروس</h2>'+LESSONS.map(lessonCard).join("")}
+/* تبويب «الدروس»: شرائح للمواد، ثم كل قسم بعنوانه وأول دروسه وزر لعرض الباقي */
+function allLessons(f){if(!subj(f))f="all";store.set("lessonsFilter",f);
+ const chips=[["all","الكل"]].concat(SUBJECTS.map(function(s){return [s.id,s.name]}));
+ const per=f==="all"?3:4;
+ let html='<h2 class="sec">الدروس</h2><div class="chips" role="tablist">'+chips.map(function(c){
+  return '<button class="chip'+(c[0]===f?" on":"")+'" role="tab" aria-selected="'+(c[0]===f)+'" onclick="go(\'lessons\',\''+c[0]+'\',\'replace\')">'+c[1]+"</button>"}).join("")+"</div>";
+ SUBJECTS.forEach(function(s){if(f!=="all"&&f!==s.id)return;
+  s.sections.forEach(function(p){const ls=lessonsOf(s.id,p[0]);if(!ls.length)return;
+   html+='<h3 class="grp">'+(f==="all"?s.name+" · ":"")+p[1]+'<span class="cnt">'+ls.length+" درساً</span></h3>"
+   +ls.slice(0,per).map(function(l){return lessonCard(l,true)}).join("")
+   +(ls.length>per?'<button class="morebtn" onclick="openSection(\''+s.id+"','"+p[0]+'\')">عرض الدروس الـ'+ls.length+" كلها"+ICONS.chev+"</button>":"")})});
+ app.innerHTML=html}
 function subjectView(id){const s=subj(id);
  app.innerHTML='<button class="back" onclick="go(\'home\')">‹ رجوع</button><h2 class="sec">'+s.name+"</h2>"
  +s.sections.map(function(p){const info=secInfo(id,p[0]),ls=lessonsOf(id,p[0]);
-  return '<div class="seccard" onclick="openSection(\''+id+"','"+p[0]+'\')">'
+  return '<div class="seccard" role="button" tabindex="0" onclick="openSection(\''+id+"','"+p[0]+'\')" onkeydown="if(event.key===\'Enter\')this.click()">'
   +'<div class="tile" style="background:'+info.tint+";color:"+info.color+'">'+info.ico+"</div>"
   +'<div class="mid"><h3>'+info.name+"</h3>"
   +(ls.length?'<div class="cnt">'+ls.length+' درساً مرتباً</div><div class="bar"><i style="width:'+pctOf(ls)+'%"></i></div>'
@@ -244,20 +298,24 @@ function subjectView(id){const s=subj(id);
 function openSection(s,sec){if(!lessonsOf(s,sec).length){track("coming_soon_tap",{subject:s,section:sec,id:""});
   toast("هذا القسم قيد التحضير، ترقبوا دروسه قريباً");return}go("section",[s,sec])}
 function sectionView(s,sec){app.innerHTML='<button class="back" onclick="go(\'subject\',\''+s+'\')">‹ '+subj(s).name+"</button>"
- +'<h2 class="sec">'+secName(s,sec)+"</h2>"+lessonsOf(s,sec).map(lessonCard).join("")}
+ +'<h2 class="sec">'+secName(s,sec)+"</h2>"+lessonsOf(s,sec).map(function(l){return lessonCard(l,true)}).join("")}
 function openLesson(id){last=id;store.set("last",id);track("lesson_open",lessonById(id));go("lesson",id)}
+function prevLesson(l){const ls=lessonsOf(l.subject,l.section),i=ls.findIndex(function(x){return x.id===l.id});
+ return i>0?ls[i-1]:null}
 function nextLesson(l){const ls=lessonsOf(l.subject,l.section),i=ls.findIndex(function(x){return x.id===l.id});
  return i>=0&&i<ls.length-1?ls[i+1]:null}
 function lessonView(id){const l=lessonById(id);if(!l){go("home",null,"replace");return}
- const isFav=favs.includes(id),isDone=done.includes(id),nx=nextLesson(l);
- const glyph=lessonGlyph(l);
+ const isFav=favs.includes(id),isDone=done.includes(id),nx=nextLesson(l),pv=prevLesson(l),p=parts(l);
+ const glyph=lessonGlyph(l),pos=lessonsOf(l.subject,l.section).findIndex(function(x){return x.id===id})+1,tot=lessonsOf(l.subject,l.section).length;
  app.innerHTML='<button class="back" onclick="go(\'section\',[\''+l.subject+"','"+l.section+'\'])">‹ '+secName(l.subject,l.section)+"</button>"
  +'<div class="playcard" id="playcard"><span class="dot" style="top:52px;inset-inline-start:34px"></span>'
  +'<span class="dot" style="top:96px;inset-inline-end:40px;width:6px;height:6px"></span>'
  +'<span class="dot" style="bottom:110px;inset-inline-start:52px;width:6px;height:6px"></span>'
- +'<div class="big">'+esc(glyph)+'</div><div class="sub">'+esc(l.title.replace(/^حرف\s+\S+\s*/,"")||l.title)+"</div>"
+ +'<div class="big">'+fmt(glyph)+'</div><div class="sub">'+fmt(p.main.replace(/^حرف\s+\S+\s*/,"").replace(/^[—–-]\s*/,"")||p.main)+"</div>"
  +'<div class="prow"><button class="playbtn" onclick="playLesson(\''+id+'\')">'+ICONS.play+"تشغيل الدرس</button></div></div>"
- +'<h2 class="title">'+esc(l.title)+'</h2><span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>"
+ +'<h2 class="title">'+fmt(p.main)+'</h2><span class="badge">'+subj(l.subject).name+" - "+secName(l.subject,l.section)+"</span>"
+ +(p.num?'<span class="badge num">الدرس '+p.num+(p.kind?" · "+p.kind:"")+"</span>":(p.kind?'<span class="badge num">'+esc(p.kind)+"</span>":""))
+ +'<span class="badge pos">'+pos+" من "+tot+"</span>"
  +(isNew(l)?'<span class="badge new">درس جديد</span>':"")+(isDone?'<span class="badge done">أُكمل ✓</span>':"")
  +'<div class="btnrow" style="margin-top:16px"><button class="btn btn-orange" id="doneBtn" onclick="completeLesson(\''+id+'\')">'+(isDone?"أُكمل الدرس ✓":"أكملت الدرس")+"</button>"
  +'<button class="btn btn-soft" id="favBtn" onclick="toggleFav(\''+id+'\')">'+(isFav?"★ في المفضلة":"☆ المفضلة")+"</button></div>"
@@ -265,7 +323,9 @@ function lessonView(id){const l=lessonById(id);if(!l){go("home",null,"replace");
   +'<div class="choices">'+l.quiz.choices.map(function(c,i){return '<button class="choice" onclick="answer(this,\''+id+"',"+i+')">'+esc(c)+"</button>"}).join("")+"</div>"
   +'<p id="qmsg" style="font-weight:800"></p></div>'
   :'<div class="card" style="margin-top:18px"><h3 style="margin:0 0 6px">ردّد مع الفيديو</h3><p class="muted" style="margin:0;font-weight:600">استمع وردّد بصوت عالٍ، ثم أعد المشاهدة مرة أخرى.</p></div>')
- +(nx?'<button class="nextbar" onclick="openLesson(\''+nx.id+'\')"><span>الدرس التالي: '+esc(nx.title)+"</span>"+ICONS.chev+"</button>":"")}
+ +(nx?'<button class="nextbar" onclick="openLesson(\''+nx.id+'\')"><span>الدرس التالي: '+fmt(parts(nx).main)+(parts(nx).kind?" ("+parts(nx).kind+")":"")+"</span>"+ICONS.chev+"</button>"
+     :'<div class="card endsec">أنهيت دروس هذا القسم 🎉 <button class="morebtn" onclick="go(\'subject\',\''+l.subject+'\')">أقسام '+subj(l.subject).name+ICONS.chev+"</button></div>")
+ +(pv?'<button class="prevbar" onclick="openLesson(\''+pv.id+'\')">'+ICONS.chev+"<span>الدرس السابق: "+fmt(parts(pv).main)+(parts(pv).kind?" ("+parts(pv).kind+")":"")+"</span></button>":"")}
 function playLesson(id){const l=lessonById(id),card=document.getElementById("playcard");if(!card)return;
  if(navigator.onLine===false){toast("تشغيل الدرس يحتاج اتصالاً بالإنترنت");return}
  card.outerHTML='<iframe class="player" id="ytplayer" src="https://www.youtube-nocookie.com/embed/'+l.yt
@@ -290,7 +350,7 @@ function answer(btn,id,i){const l=lessonById(id),c=l.quiz.choices[i],ok=c===l.qu
  if(ok&&!stars.includes(id)){stars.push(id);store.set("stars",stars)}
  document.getElementById("qmsg").textContent=ok?"إجابة صحيحة! ربحت نجمة ★":"حاول مرة أخرى، أنت قريب"}
 function favView(){const ls=LESSONS.filter(function(l){return favs.includes(l.id)});
- app.innerHTML='<h2 class="sec">المفضلة</h2>'+(ls.length?ls.map(lessonCard).join("")
+ app.innerHTML='<h2 class="sec">المفضلة</h2>'+(ls.length?ls.map(function(l){return lessonCard(l)}).join("")
  :'<div class="card empty">لا دروس محفوظة بعد.<br>اضغط ☆ داخل أي درس لحفظه هنا.</div>')}
 function progress(){let sup="";
  if(supportState&&supportState.plan&&supportState.plan.length){const day=planDay(supportState);
@@ -309,17 +369,23 @@ function settings(){app.innerHTML='<button class="back" onclick="go(\'home\')">�
  +'<label class="switch"><input type="checkbox" '+(statsOn?"checked":"")+' onchange="setStats(this.checked)"><i></i></label></div>'
  +'<p style="font-weight:700">نحصي الدروس الأكثر مشاهدة لتحسين التطبيق، دون جمع أي معلومات شخصية.</p>'
  +'<p class="muted" style="font-weight:600">لا نرسل الاسم ولا البريد ولا الصور ولا الموقع ولا أي معرّف للطفل أو الهاتف. إيقاف هذا الخيار لا يؤثر في التقدم ولا المفضلة ولا يمنع أي درس.</p></div>'
- +'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">براعم التعلّم</h3><p class="muted" style="margin:0;font-weight:600">الأول ابتدائي - الإصدار 5.0 (تجريبي)</p></div>'}
+ +'<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">براعم التعلّم</h3><p class="muted" style="margin:0;font-weight:600">الأول ابتدائي - الإصدار 5.1 (تجريبي)</p></div>'}
 function setStats(on){statsOn=on;store.set("stats",on);if(!on){queue=[];store.set("queue",[])}else flush();
  toast(on?"تم تفعيل المساهمة في تحسين التطبيق":"تم إيقاف الإحصائيات")}
 let searchTimer=null;
 function search(q){q=q.trim();
  if(!q){if(curView.name==="search")go("home",null,"replace");return}
  go("search",q,curView.name==="search"?"replace":undefined)}
-function searchView(q){
- const ls=LESSONS.filter(function(l){return (l.title+" "+(l.keys||"")+" "+subj(l.subject).name).includes(q)});
- app.innerHTML='<h2 class="sec">نتائج البحث</h2>'+(ls.length?ls.map(lessonCard).join("")
- :'<div class="card empty">لا دروس مطابقة بعد</div>');
+function searchView(q){const nq=norm(q);let ls;
+ if(nq.length===1&&/[\u0621-\u064a]/.test(nq))ls=LESSONS.filter(function(l){return norm(arLetterOf(l))===nq});
+ else if(nq.length===1&&/[a-z]/.test(nq))ls=LESSONS.filter(function(l){return frLetterOf(l)===nq.toUpperCase()});
+ if(!ls||!ls.length){const toks=nq.split(" ").filter(Boolean);
+  ls=LESSONS.filter(function(l){const p=parts(l),hay=norm(l.title+" "+(l.keys||"")+" "+subj(l.subject).name+" "+secName(l.subject,l.section)+(p.num?" الدرس "+p.num:"")+(p.kind?" "+p.kind:""));
+   return toks.every(function(t){return hay.includes(t)})});
+  const rank=function(l){const m=norm(parts(l).main);return m.startsWith(nq)?0:m.includes(nq)?1:2};
+  ls=ls.map(function(l,k){return [rank(l),k,l]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]})}
+ app.innerHTML='<h2 class="sec">نتائج البحث</h2>'+(ls.length?'<p class="muted resn" role="status">'+ls.length+(ls.length<=10&&ls.length>2?" دروس":" درساً")+"</p>"+ls.map(function(l){return lessonCard(l)}).join("")
+ :'<div class="card empty" role="status">لا دروس مطابقة بعد.<br>جرّب كلمة أقصر أو حرفاً واحداً، مثل «ب» أو «b».</div>');
  /* حدث «بحث بلا نتيجة» يُحسب مرة واحدة بعد توقف الكتابة، لا مع كل حرف */
  clearTimeout(searchTimer);
  if(!ls.length)searchTimer=setTimeout(function(){if(curView.name==="search"&&curView.arg===q)track("search_no_result",null)},1500)}
@@ -448,6 +514,7 @@ function hashFor(view,arg){
  if(view==="subject")return "#subject/"+arg;
  if(view==="section")return "#section/"+arg[0]+"/"+arg[1];
  if(view==="search")return "#search/"+encodeURIComponent(arg||"");
+ if(view==="lessons")return arg&&arg!=="all"?"#lessons/"+arg:"#lessons";
  return "#"+view}
 function stopMedia(view){
  if(view!=="lesson"){clearInterval(ytTimer);ytTimer=null;ytPlayer=null}
@@ -456,7 +523,7 @@ function render(view,arg){curView={name:view,arg:arg};window.scrollTo(0,0);stopM
  const navMap={home:"home",lessons:"lessons",favs:"favs",progress:"progress",subject:"lessons",section:"lessons",lesson:"lessons",search:"lessons",settings:"home",support:"home",diag:"home",result:"home",plan:"home"};
  nav(navMap[view]||"home");
  if(view!=="search"){const qi=document.getElementById("q");if(qi&&qi.value)qi.value=""}
- if(view==="home")home();else if(view==="lessons")allLessons();else if(view==="favs")favView();
+ if(view==="home")home();else if(view==="lessons")allLessons(arg);else if(view==="favs")favView();
  else if(view==="progress")progress();else if(view==="settings")settings();
  else if(view==="subject")subjectView(arg);else if(view==="section")sectionView(arg[0],arg[1]);
  else if(view==="lesson")lessonView(arg);else if(view==="support")supportHome();
@@ -481,7 +548,8 @@ function routeFromHash(mode){const h=location.hash.replace(/^#/,"").split("/").f
   if(h[0]==="diag"&&diag&&!diag.score&&cfg&&diag.idx<cfg.questions.length)go("diag",null,mode);
   else if(h[0]==="result"&&diag&&diag.score)go("result",null,mode);
   else go("support",null,"replace")}
- else if(["home","lessons","favs","progress","settings","support","plan"].includes(h[0]))go(h[0],null,mode);
+ else if(h[0]==="lessons")go("lessons",subj(a)?a:"all",mode);
+ else if(["home","favs","progress","settings","support","plan"].includes(h[0]))go(h[0],null,mode);
  else return false;
  return true}
 window.addEventListener("popstate",function(){if(LESSONS.length&&!routeFromHash("pop"))go("home",null,"replace")});
