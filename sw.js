@@ -1,10 +1,10 @@
-/* براعم التعلّم — عامل الخدمة، الإصدار 5.0
+/* براعم التعلّم — عامل الخدمة، الإصدار 5.1
    - ملفات التطبيق محفوظة مسبقاً فيعمل التطبيق دون إنترنت.
    - lessons.json و support.json: من الشبكة أولاً، ثم آخر نسخة محفوظة عند انقطاع الاتصال.
      تُحفظ بعنوان ثابت دون أي ?v= فلا تتكدس النسخ.
    - الخط من Google: يُحفظ مرة واحدة في مخزن مستقل.
    - يوتيوب وخادم الإحصائيات وأي نطاق آخر: لا يُخزَّن شيء منها. */
-const VERSION = "baraem-v5-0";
+const VERSION = "baraem-v5-1";
 const APP = VERSION + "-app";
 const FONTS = "baraem-fonts";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "lessons.json", "support.json",
