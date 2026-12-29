@@ -1,0 +1,121 @@
+# براعم التعلّم — فحص تلقائي لفهرس الدروس وملف التشخيص عند كل رفع.
+# إن وُجد خطأ تظهر علامة حمراء ✗ بجانب الرفع في GitHub ويصلك بريد، مع سطر يشرح الخطأ.
+name: فحص الفهرس
+
+on:
+  push:
+    paths: ["lessons.json", "support.json", "index.html", ".github/workflows/validate-lessons.yml"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: فحص lessons.json و support.json
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, datetime, collections
+
+          errors, warnings = [], []
+          def err(m): errors.append(m)
+          def warn(m): warnings.append(m)
+
+          # الأقسام المسموحة تُقرأ من index.html نفسه حتى تبقى متطابقة مع التطبيق
+          html = open("index.html", encoding="utf-8").read()
+          block = html[html.index("const SUBJECTS="):]
+          block = block[:block.index("];") + 2]
+          sections = {}
+          for part in block.split('{id:"')[1:]:
+              sid = part.split('"', 1)[0]
+              sections[sid] = set(re.findall(r'\["([A-Za-z0-9_-]+)","', part))
+
+          def load(name):
+              try:
+                  return json.load(open(name, encoding="utf-8"))
+              except Exception as e:
+                  err(f"{name}: ليس JSON صالحاً ({e})")
+                  return None
+
+          data = load("lessons.json")
+          lessons = data.get("lessons") if isinstance(data, dict) else None
+          if data is not None and not (isinstance(lessons, list) and lessons):
+              err("lessons.json: لا توجد قائمة lessons أو هي فارغة")
+              lessons = []
+          lessons = lessons or []
+
+          ids, yts, titles = collections.Counter(), collections.Counter(), collections.Counter()
+          for n, l in enumerate(lessons, 1):
+              lid = l.get("id", "")
+              where = f"الدرس {n} ({lid or 'بلا معرّف'})"
+              for k in ("id", "subject", "section", "title", "yt"):
+                  if not l.get(k):
+                      err(f"{where}: الحقل {k} فارغ أو غير موجود")
+              if re.search(r"[\s'\"\\<>]", lid):
+                  err(f"{where}: المعرّف فيه مسافة أو رمز ممنوع (' \" \\ < >)")
+              ids[lid] += 1
+              yts[l.get("yt", "")] += 1
+              titles[l.get("title", "")] += 1
+              s, sec = l.get("subject"), l.get("section")
+              if s not in sections:
+                  err(f"{where}: المادة «{s}» غير موجودة في التطبيق")
+              elif sec not in sections[s]:
+                  err(f"{where}: القسم «{sec}» غير موجود في مادة {s}")
+              if l.get("yt") and not re.fullmatch(r"[A-Za-z0-9_-]{11}", l["yt"]):
+                  err(f"{where}: معرّف يوتيوب «{l['yt']}» ليس 11 حرفاً")
+              if l.get("dur") and not re.fullmatch(r"\d{1,2}:\d\d", l["dur"]):
+                  err(f"{where}: المدة «{l['dur']}» ليست بصيغة 3:05")
+              if l.get("added"):
+                  try:
+                      datetime.date.fromisoformat(l["added"])
+                  except Exception:
+                      err(f"{where}: التاريخ added «{l['added']}» ليس بصيغة 2026-12-27")
+              if l.get("thumb") and not os.path.exists(l["thumb"]):
+                  err(f"{where}: الصورة {l['thumb']} غير موجودة في المستودع")
+              q = l.get("quiz")
+              if q is not None:
+                  ch = q.get("choices") if isinstance(q, dict) else None
+                  if not isinstance(q, dict) or not q.get("q"):
+                      err(f"{where}: السؤال quiz بلا نص q")
+                  elif not (isinstance(ch, list) and 2 <= len(ch) <= 4 and len(set(ch)) == len(ch)):
+                      err(f"{where}: خيارات السؤال يجب أن تكون من 2 إلى 4 مختلفة")
+                  elif q.get("answer") not in ch:
+                      err(f"{where}: الإجابة «{q.get('answer')}» ليست من الخيارات")
+
+          for k, c in ids.items():
+              if k and c > 1: err(f"المعرّف «{k}» مكرر {c} مرات")
+          for k, c in yts.items():
+              if k and c > 1: err(f"فيديو يوتيوب «{k}» مستعمل في {c} دروس")
+          for k, c in titles.items():
+              if k and c > 1: warn(f"العنوان «{k}» مكرر {c} مرات")
+
+          sup = load("support.json")
+          if isinstance(sup, dict):
+              for s, cfg in (sup.get("subjects") or {}).items():
+                  if s not in sections:
+                      err(f"support.json: المادة «{s}» غير موجودة في التطبيق")
+                      continue
+                  missing = [i for i in cfg.get("planLessons", []) if i not in ids]
+                  if missing:
+                      (err if cfg.get("enabled") else warn)(f"support.json ({s}): دروس الخطة غير موجودة في الفهرس: {', '.join(missing)}")
+                  for q in cfg.get("questions", []):
+                      qid = q.get("id", "?")
+                      if q.get("answer") not in q.get("choices", []):
+                          err(f"support.json ({s}) السؤال {qid}: الإجابة ليست من الخيارات")
+                      if q.get("audio") and not os.path.exists(q["audio"]):
+                          err(f"support.json ({s}) السؤال {qid}: الملف الصوتي {q['audio']} غير موجود")
+                      if not q.get("audio") and not q.get("say"):
+                          err(f"support.json ({s}) السؤال {qid}: لا ملف صوتي ولا نص للنطق say")
+
+          per = collections.Counter((l.get("subject"), l.get("section")) for l in lessons)
+          print(f"عدد الدروس: {len(lessons)}")
+          for (s, sec), c in sorted(per.items(), key=lambda x: (str(x[0][0]), str(x[0][1]))):
+              print(f"  {s} / {sec}: {c}")
+          for w in warnings: print(f"::warning::{w}")
+          for e in errors: print(f"::error::{e}")
+          if errors:
+              print(f"وُجد {len(errors)} خطأ. صحّحها ثم ارفع الملف من جديد.")
+              sys.exit(1)
+          print("الفهرس سليم ✓")
+          PY
